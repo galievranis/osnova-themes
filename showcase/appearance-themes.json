@@ -553,7 +553,7 @@
     "dark": {
       "--theme-color-brand-header": "#2C1C25",
       "--theme-color-header-icon": "#FFEAF2",
-      "--theme-color-background": "#20191F",
+      "--theme-color-background": "#302332",
       "--theme-color-text-primary": "#F9EDF2",
       "--theme-color-accent": "#FF81AB",
       "--theme-color-button-primary": "var(--theme-color-accent)",
