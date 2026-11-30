@@ -32,7 +32,7 @@ def build_showcase(output, themes, appearance_themes):
 
     for name in ('appearance.css', 'appearance.js', 'theme-preview-dtf.svg', 'dtf-logo.svg',
                  'gaming.svg', 'cats.svg', 'premium.svg', 'pattern-gta.svg', 'games-pattern.svg',
-                 'dtf-pattern.svg', 'movies.svg', 'kojima.svg', 'music.svg', 'legends.svg', 'theme-preview.svg'):
+                 'dtf-pattern.svg', 'movies.svg', 'kojima.svg', 'music.svg', 'money.svg', 'tarantino.svg', 'legends.svg', 'theme-preview.svg'):
         shutil.copyfile(public / name, output / name)
     for name in ('original', 'placeholders'):
         shutil.copytree(public / name, output / name, ignore=shutil.ignore_patterns('*.html', '.DS_Store'))

@@ -195,12 +195,12 @@
 }
 
 [data-appearance-pattern="music"] > body {
-  background-image: radial-gradient(ellipse at center, #FFE7DA, #F6D3CD 55%, #E8B5B7 100%);
+  background-image: radial-gradient(ellipse 85% 80% at 50% 45%, #FBCEDC 0%, #F8E1E8 55%, #F5F0F3 100%);
   background-attachment: fixed;
 }
 
 [data-appearance-pattern="music"][data-color-mode="dark"] > body {
-  background-image: radial-gradient(ellipse at center, #4A2724, #36201F 55%, #27181B 100%);
+  background-image: radial-gradient(50% 50% at 50% 50%, #482B32 0%, #302332 100%);
 }
 
 [data-appearance-pattern] > body::before,
