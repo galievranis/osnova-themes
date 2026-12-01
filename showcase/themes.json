@@ -296,8 +296,8 @@
     "source": "classic",
     "group": "vc.ru",
     "light": {
-      "--theme-color-brand-header": "#DCE8FF",
-      "--theme-color-header-icon": "#201C24",
+      "--theme-color-brand-header": "#102552",
+      "--theme-color-header-icon": "#F4FAFF",
       "--theme-color-background": "#EEF2FC",
       "--theme-color-text-primary": "#201C24",
       "--theme-color-text-secondary": "#4D4950",
@@ -327,11 +327,11 @@
       "--theme-color-button-transparent-hover": "#F0F2F9",
       "--theme-color-button-transparent-pressed": "#E7EBF5",
       "--theme-color-round-button-background": "#EDF0F8",
-      "--theme-gradient-brand-header": "linear-gradient(110deg, #9BDFFF 0%, #B3BEFF 48%, #D6A8F5 100%)"
+      "--theme-gradient-brand-header": "radial-gradient(ellipse 40% 230% at 12% 115%, #087F9B 0%, transparent 78%), radial-gradient(ellipse 14% 190% at 54% -35%, #6639B8 0%, transparent 85%), linear-gradient(110deg, #102552 0%, #183D80 42%, #102552 78%)"
     },
     "dark": {
-      "--theme-color-brand-header": "#202C53",
-      "--theme-color-header-icon": "#F4F1F7",
+      "--theme-color-brand-header": "#0B1535",
+      "--theme-color-header-icon": "#F4FAFF",
       "--theme-color-background": "#13182A",
       "--theme-color-text-primary": "#F4F1F7",
       "--theme-color-text-secondary": "#CBC9D1",
@@ -361,7 +361,7 @@
       "--theme-color-button-transparent-pressed": "#33394F",
       "--theme-color-round-button-background": "#2F3549",
       "--theme-color-background-content": "#282F45",
-      "--theme-gradient-brand-header": "linear-gradient(110deg, #123C60 0%, #303578 48%, #582E70 100%)"
+      "--theme-gradient-brand-header": "radial-gradient(ellipse 40% 230% at 12% 115%, #086780 0%, transparent 78%), radial-gradient(ellipse 14% 190% at 54% -35%, #50288E 0%, transparent 85%), linear-gradient(110deg, #0B1535 0%, #183D80 42%, #0B1535 78%)"
     }
   },
   {
