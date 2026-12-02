@@ -195,7 +195,7 @@
 }
 
 [data-appearance-pattern="music"] > body {
-  background-image: radial-gradient(ellipse 85% 80% at 50% 45%, #FBCEDC 0%, #F8E1E8 55%, #F5F0F3 100%);
+  background-image: radial-gradient(ellipse 80% 100% at 10% 40%, #F6B8D4 0%, transparent 70%), radial-gradient(ellipse 80% 100% at 95% 65%, #AEE7E2 0%, transparent 75%), linear-gradient(#F9F1F5, #F3F7F6);
   background-attachment: fixed;
 }
 
