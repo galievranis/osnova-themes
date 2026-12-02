@@ -667,5 +667,47 @@
       "--theme-opacity-backdrop-pattern": "15%",
       "--theme-size-backdrop-pattern": "550px"
     }
+  },
+  {
+    "id": "new-year",
+    "name": "Новогодняя",
+    "source": "appearance-classic",
+    "light": {
+      "--theme-color-brand-header": "#103E31",
+      "--theme-color-header-icon": "#F4FAF1",
+      "--theme-gradient-brand-header": "radial-gradient(ellipse 55% 170% at 18% 135%, #24634A, transparent 88%), radial-gradient(ellipse 38% 180% at 92% 125%, #63502E, transparent 90%)",
+      "--theme-color-background": "#EDF4F0",
+      "--theme-color-text-primary": "#182E26",
+      "--theme-color-accent": "#A12543",
+      "--theme-color-button-primary": "var(--theme-color-accent)",
+      "--theme-color-button-primary-hover": "var(--theme-color-accent-strong)",
+      "--theme-color-button-primary-pressed": "var(--theme-color-accent-strongest)",
+      "--theme-color-on-fill": "#FFFFFF",
+      "--theme-color-button-on-primary": "var(--theme-color-on-fill)",
+      "--theme-color-radio-outline": "#75867C",
+      "--theme-color-field-border-focus": "var(--theme-color-accent)",
+      "--theme-color-backdrop-pattern": "#315D48",
+      "--theme-size-backdrop-pattern": "550px",
+      "--theme-opacity-backdrop-pattern": "10%"
+    },
+    "dark": {
+      "--theme-color-brand-header": "#103E31",
+      "--theme-color-header-icon": "#F4FAF1",
+      "--theme-gradient-brand-header": "radial-gradient(ellipse 55% 170% at 18% 135%, #24634A, transparent 88%), radial-gradient(ellipse 38% 180% at 92% 125%, #63502E, transparent 90%)",
+      "--theme-color-background": "#102820",
+      "--theme-color-text-primary": "#F0F7EE",
+      "--theme-color-accent": "#EAC77B",
+      "--theme-color-button-primary": "var(--theme-color-accent)",
+      "--theme-color-button-primary-hover": "var(--theme-color-accent-strong)",
+      "--theme-color-button-primary-pressed": "var(--theme-color-accent-strongest)",
+      "--theme-color-on-fill": "#252014",
+      "--theme-color-button-on-primary": "var(--theme-color-on-fill)",
+      "--theme-color-radio-outline": "#879B8E",
+      "--theme-color-field-border-focus": "var(--theme-color-accent)",
+      "--theme-color-backdrop-pattern": "#B5D4BC",
+      "--theme-size-backdrop-pattern": "550px",
+      "--theme-opacity-backdrop-pattern": "15%",
+      "--theme-color-background-content": "#233932"
+    }
   }
 ]

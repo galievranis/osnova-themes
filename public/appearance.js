@@ -105,7 +105,7 @@
   }
 
   async function load(file) {
-    const response = await fetch(file);
+    const response = await fetch(file, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Не удалось загрузить ${file}`);
     return response;
   }
@@ -140,6 +140,7 @@
   const vcLogo = document.getElementById('appearance-vc-logo').content.querySelector('svg');
   const themes = new Map([...catalog, ...extraThemes].map(theme => [theme.id, theme]));
   themes.set('vc-contrast', themes.get('contrast'));
+  themes.set('vc-new-year', themes.get('new-year'));
   const brandTabs = [...document.querySelectorAll('[data-appearance-brand]')];
   const themeBrand = id => id.startsWith('vc-') ? 'vc' : 'dtf';
   const systemMode = matchMedia('(prefers-color-scheme: dark)');
@@ -217,7 +218,8 @@
 
   const patternedThemes = {
     music: 'music.svg', kojima: 'kojima.svg', movies: 'movies.svg', 'vc-legends': 'legends.svg#mask', games: 'games-pattern.svg', dtf: 'dtf-pattern.svg', gaming: 'gaming.svg', cats: 'cats.svg',
-    filippovost: 'premium.svg', gta: 'pattern-gta.svg', 'vc-money': 'money.svg', tarantino: 'tarantino.svg',
+    filippovost: 'premium.svg', gta: 'pattern-gta.svg', 'vc-money': 'money.svg', tarantino: 'tarantino.svg', 'vc-memes': 'memes.svg',
+    'new-year': 'new-year.svg', 'vc-new-year': 'new-year.svg',
   };
 
   function patternFor(themeId) {
@@ -563,7 +565,7 @@
     const whiteWriteButton = /^#[0-9a-f]{6}$/i.test(headerColor)
       && luminance(headerColor) <= 1.05 / 3 - 0.05;
     root.toggleAttribute('data-white-write-button', whiteWriteButton);
-    root.toggleAttribute('data-muted-choice-controls', ['movies', 'kojima', 'music', 'paper', 'tarantino', 'vc-future', 'vc-transport', 'vc-market', 'vc-money', 'vc-science', 'vc-memes'].includes(selectedTheme));
+    root.toggleAttribute('data-muted-choice-controls', ['new-year', 'vc-new-year', 'movies', 'kojima', 'music', 'paper', 'tarantino', 'vc-future', 'vc-transport', 'vc-market', 'vc-money', 'vc-science', 'vc-memes'].includes(selectedTheme));
     const brand = themeBrand(selectedTheme);
     const isVc = brand === 'vc';
     for (const tab of brandTabs) {
