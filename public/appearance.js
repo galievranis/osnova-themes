@@ -219,7 +219,7 @@
   const patternedThemes = {
     music: 'music.svg', kojima: 'kojima.svg', movies: 'movies.svg', 'vc-legends': 'legends.svg#mask', games: 'games-pattern.svg', dtf: 'dtf-pattern.svg', gaming: 'gaming.svg', cats: 'cats.svg',
     filippovost: 'premium.svg', gta: 'pattern-gta.svg', 'vc-money': 'money.svg', tarantino: 'tarantino.svg', 'vc-memes': 'memes.svg',
-    'new-year': 'new-year.svg?v=2', 'vc-new-year': 'new-year.svg?v=2',
+    'new-year': 'new-year-dtf.svg', 'vc-new-year': 'new-year-vc.svg',
   };
 
   function patternFor(themeId) {
