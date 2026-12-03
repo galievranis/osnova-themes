@@ -474,7 +474,7 @@
       delete tokens['--theme-background-pattern'];
       delete tokens['--theme-size-background-pattern'];
       tokens['--theme-size-backdrop-pattern'] = '550px';
-      tokens['--theme-opacity-backdrop-pattern'] = mode === 'dark' ? '15%' : '10%';
+      tokens['--theme-opacity-backdrop-pattern'] = '15%';
     }
     if (custom) {
       const { pattern, ...colors } = customPalette;
