@@ -686,7 +686,7 @@
       "--theme-color-button-on-primary": "var(--theme-color-on-fill)",
       "--theme-color-radio-outline": "#947980",
       "--theme-color-field-border-focus": "var(--theme-color-accent)",
-      "--theme-color-backdrop-pattern": "#8A3546",
+      "--theme-color-backdrop-pattern": "#742D3B",
       "--theme-size-backdrop-pattern": "550px",
       "--theme-opacity-backdrop-pattern": "10%"
     },
