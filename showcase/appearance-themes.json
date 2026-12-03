@@ -688,7 +688,7 @@
       "--theme-color-field-border-focus": "var(--theme-color-accent)",
       "--theme-color-backdrop-pattern": "#742D3B",
       "--theme-size-backdrop-pattern": "550px",
-      "--theme-opacity-backdrop-pattern": "10%"
+      "--theme-opacity-backdrop-pattern": "25%"
     },
     "dark": {
       "--theme-color-brand-header": "#103E31",
