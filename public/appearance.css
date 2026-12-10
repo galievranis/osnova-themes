@@ -203,6 +203,15 @@
   background-image: radial-gradient(50% 50% at 50% 50%, #482B32 0%, #302332 100%);
 }
 
+:is([data-appearance-pattern="new-year"], [data-appearance-pattern="vc-new-year"]) > body {
+  background-image: radial-gradient(ellipse 75% 105% at 50% 50%, #FFFEF2 0%, #FAEBD4 45%, #EDD1C8 100%);
+  background-attachment: fixed;
+}
+
+:is([data-appearance-pattern="new-year"], [data-appearance-pattern="vc-new-year"])[data-color-mode="dark"] > body {
+  background-image: radial-gradient(ellipse 75% 105% at 50% 50%, #48322F 0%, #302127 45%, #211B23 100%);
+}
+
 [data-appearance-pattern] > body::before,
 .appearance-backdrop-pattern {
   mask-image: var(--appearance-pattern-image);

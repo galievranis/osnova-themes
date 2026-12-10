@@ -3,6 +3,8 @@ import json
 import pathlib
 import re
 import shutil
+import subprocess
+import sys
 
 from showcase_catalog import published_themes
 
@@ -40,6 +42,9 @@ def build_showcase(output, themes, appearance_themes):
     theme_ids = set(re.findall(r'data-appearance-theme="([^"]+)"', page))
     write_catalog(output / 'themes.json', [theme for theme in themes if theme['id'] in theme_ids])
     write_catalog(output / 'appearance-themes.json', appearance_themes)
+    subprocess.run([sys.executable, str(root / 'experiments/new-year-preview.py'),
+                    '--output', str(output)], check=True)
+    shutil.copyfile(output / 'new-year-lab.html', output / 'index.html')
     relativize_html(output)
     print(f'Built the theme showcase in {output.name}/')
 
