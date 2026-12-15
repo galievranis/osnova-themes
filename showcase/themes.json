@@ -630,7 +630,10 @@
       "--theme-color-button-subtle-pressed": "#E6E0EF",
       "--theme-color-button-transparent-hover": "#F4F2F8",
       "--theme-color-button-transparent-pressed": "#EEEAF4",
-      "--theme-color-round-button-background": "#F3F0F7"
+      "--theme-color-round-button-background": "#F3F0F7",
+      "--theme-color-backdrop-pattern": "#6D518C",
+      "--theme-size-backdrop-pattern": "550px",
+      "--theme-opacity-backdrop-pattern": "12%"
     },
     "dark": {
       "--theme-color-brand-header": "#39294D",
@@ -663,7 +666,10 @@
       "--theme-color-button-transparent-hover": "#3D334A",
       "--theme-color-button-transparent-pressed": "#433852",
       "--theme-color-round-button-background": "#3E344C",
-      "--theme-color-background-content": "#322A3D"
+      "--theme-color-background-content": "#322A3D",
+      "--theme-color-backdrop-pattern": "#8B759E",
+      "--theme-size-backdrop-pattern": "550px",
+      "--theme-opacity-backdrop-pattern": "15%"
     }
   },
   {
