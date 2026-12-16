@@ -218,8 +218,27 @@
 
   const patternedThemes = {
     music: 'music.svg', kojima: 'kojima.svg', movies: 'movies.svg', 'vc-legends': 'legends.svg#mask', games: 'games-pattern.svg', dtf: 'dtf-pattern.svg?v=2', gaming: 'gaming.svg', cats: 'cats.svg',
-    filippovost: 'premium.svg', gta: 'pattern-gta.svg', 'vc-money': 'money.svg', tarantino: 'tarantino.svg', 'vc-memes': 'memes.svg?v=2', 'vc-transport': 'transport.svg?v=2', 'vc-future': 'future.svg?v=2', 'vc-science': 'science.svg',
+    filippovost: 'premium.svg', gta: 'pattern-gta.svg', 'vc-money': 'money.svg', tarantino: 'tarantino.svg', 'vc-memes': 'memes.svg?v=2', 'vc-transport': 'transport.svg?v=2', 'vc-future': 'future.svg?v=2', 'vc-science': 'science.svg', 'vc-market': 'market.svg',
     'new-year': 'new-year-dtf-inverted.svg', 'vc-new-year': 'new-year-vc-inverted.svg',
+  };
+
+  const pageGradients = {
+    'vc-future': {
+      light: 'linear-gradient(135deg, #DEE8FF 0%, #EFE2FA 50%, #DCEBF5 100%)',
+      dark: 'linear-gradient(135deg, #111C30 0%, #1D142C 50%, #0C2028 100%)',
+    },
+    'vc-transport': {
+      light: 'linear-gradient(135deg, #DDEAF1 0%, #E5EFEA 48%, #F2E3CB 100%)',
+      dark: 'linear-gradient(135deg, #101C26 0%, #112120 48%, #241C14 100%)',
+    },
+    'vc-market': {
+      light: 'radial-gradient(60% 70% at 50% 50%, #FFF9ED 15%, #F2DACB 100%)',
+      dark: 'radial-gradient(60% 70% at 50% 50%, #231914 15%, #17100D 100%)',
+    },
+    'vc-science': {
+      light: 'radial-gradient(60% 70% at 50% 50%, #FCF8FF 15%, #E4D9F5 100%)',
+      dark: 'radial-gradient(60% 70% at 50% 50%, #20182C 15%, #15101F 100%)',
+    },
   };
 
   function patternFor(themeId) {
@@ -279,6 +298,15 @@
     else if (Object.hasOwn(patternedThemes, themeId)) {
       addArtworkPattern(svg, patternFor(themeId));
     }
+    if (['vc-future', 'vc-transport'].includes(themeId)) {
+      const gradientId = `appearance-${themeId}-pattern-gradient`;
+      addArtworkGradient(svg, gradientId, [
+        ['0%', 'var(--theme-color-backdrop-pattern)'],
+        ['50%', 'var(--theme-color-pattern-glow)'],
+        ['100%', 'var(--theme-color-pattern-gradient-end)'],
+      ], '1');
+      svg.querySelector('.appearance-backdrop-pattern').style.fill = `url(#${gradientId})`;
+    }
     if (Object.values(themes.get(themeId)?.modes ?? {}).some(tokens => tokens['--theme-gradient-brand-header'])) {
       const header = svg.querySelector('[data-token="--theme-color-brand-header"]');
       const mesh = document.createElementNS(svg.namespaceURI, 'foreignObject');
@@ -308,6 +336,15 @@
         ['50%', 'var(--theme-color-backdrop-pattern)'],
         ['100%', 'var(--theme-color-pattern-gradient-end)'],
       ]);
+    }
+    if (pageGradients[themeId]) {
+      const layer = document.createElementNS(svg.namespaceURI, 'foreignObject');
+      for (const [name, value] of Object.entries({x: '0', y: '36', width: '190', height: '78', 'pointer-events': 'none'})) layer.setAttribute(name, value);
+      const surface = document.createElement('div');
+      surface.dataset.pageGradient = '';
+      surface.style.cssText = 'width:100%;height:100%';
+      layer.append(surface);
+      svg.querySelector('.appearance-backdrop-pattern').before(layer);
     }
     svg.classList.add('appearance-artwork');
     svg.setAttribute('preserveAspectRatio', 'xMinYMin slice');
@@ -561,6 +598,7 @@
     const root = document.documentElement;
     const custom = selectedTheme === 'custom';
     const palette = themeTokens(selectedTheme, mode);
+    document.body.style.backgroundImage = pageGradients[selectedTheme]?.[mode] || '';
     const headerColor = resolveHex(palette, '--theme-color-brand-header');
     const whiteWriteButton = /^#[0-9a-f]{6}$/i.test(headerColor)
       && luminance(headerColor) <= 1.05 / 3 - 0.05;
@@ -616,6 +654,8 @@
       if (id === 'custom') continue;
       const palette = declarations(themeTokens(id, mode));
       svg.style.cssText = palette;
+      const gradientSurface = svg.querySelector('[data-page-gradient]');
+      if (gradientSurface) gradientSurface.style.background = pageGradients[id][mode];
     }
 
     for (const radio of radios) {

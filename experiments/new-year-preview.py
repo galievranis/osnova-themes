@@ -52,7 +52,7 @@ anchor='    const palette = themeTokens(selectedTheme, mode);'
 script=script.replace(anchor,anchor+'''
     const holiday = holidayAppearance(selectedTheme);
     document.body.style.backgroundImage = holiday ? holidayBackground(mode) : '';
-    document.body.style.backgroundAttachment = holiday ? 'fixed' : '';
+    document.body.style.backgroundAttachment = holiday || pageGradients[selectedTheme] ? 'fixed' : '';
 ''')
 anchor='      svg.style.cssText = palette;'
 script=script.replace(anchor,anchor+'''
@@ -60,8 +60,9 @@ script=script.replace(anchor,anchor+'''
       if (v) svg.querySelector('.appearance-backdrop-pattern').style.fill = mode === 'light' ? `url(#holiday-pattern-${id})` : 'var(--theme-color-backdrop-pattern)';
       if (v) svg.querySelector('[data-holiday-background]').style.background = holidayBackground(mode);
 ''')
+script=script.replace("pageGradients[selectedTheme]?.[mode] || '';", "pageGradients[selectedTheme]?.[mode] || (holidayAppearance(selectedTheme) ? holidayBackground(mode) : '');")
 (out/'new-year-lab.js').write_text(script)
 html=(out/'index.html').read_text()
-html=re.sub(r'appearance.js\?v=\d+','new-year-lab.js?v=23',html)
+html=re.sub(r'appearance.js\?v=\d+','new-year-lab.js?v=26',html)
 (out/'new-year-lab.html').write_text(html)
 print(f'Built selected holiday theme in {out.name}/new-year-lab.html')
