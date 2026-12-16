@@ -218,7 +218,7 @@
 
   const patternedThemes = {
     music: 'music.svg', kojima: 'kojima.svg', movies: 'movies.svg', 'vc-legends': 'legends.svg#mask', games: 'games-pattern.svg', dtf: 'dtf-pattern.svg?v=2', gaming: 'gaming.svg', cats: 'cats.svg',
-    filippovost: 'premium.svg', gta: 'pattern-gta.svg', 'vc-money': 'money.svg', tarantino: 'tarantino.svg', 'vc-memes': 'memes.svg?v=2', 'vc-transport': 'transport.svg?v=2', 'vc-future': 'future.svg?v=2', 'vc-science': 'science.svg', 'vc-market': 'market.svg',
+    filippovost: 'premium.svg', gta: 'pattern-gta.svg', 'vc-money': 'money.svg', tarantino: 'tarantino.svg', 'vc-memes': 'memes.svg?v=2', 'vc-transport': 'transport.svg?v=2', 'vc-future': 'future.svg?v=2', 'vc-science': 'science.svg', 'vc-market': 'market.svg?v=2',
     'new-year': 'new-year-dtf-inverted.svg', 'vc-new-year': 'new-year-vc-inverted.svg',
   };
 
