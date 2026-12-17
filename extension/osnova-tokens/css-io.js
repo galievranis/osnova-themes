@@ -13,7 +13,12 @@ globalThis.OsnovaCSS = {
     return header + '\n\n' + OsnovaTokens.css(data.theme, data.changes) + browser;
   },
   import(source, origin) {
-    if (typeof source !== 'string' || source.length > 8000000) throw new Error('Некорректный или слишком большой CSS');
+    if (typeof source !== 'string' || source.length > 32000000) throw new Error('Некорректный или слишком большой CSS');
+    const adapter = source.match(/\n\/\* Osnova page background \*\/\n([\s\S]*)$/);
+    if (adapter) {
+      // Browser toolbar metadata can follow the generated background rules.
+      source = source.slice(0, adapter.index);
+    }
     let theme = null, profileName = null, fileOrigin = origin;
     const metadata = source.match(/\/\* Osnova Tokens v1\r?\n([\s\S]*?)\*\//);
     if (metadata) {
@@ -25,7 +30,7 @@ globalThis.OsnovaCSS = {
       try { fileOrigin = decodeURIComponent(fields.origin || ''); profileName = decodeURIComponent(fields.name || '') || null; }
       catch { throw new Error('Повреждено описание темы в CSS'); }
       theme = fields.base;
-      if (fileOrigin !== origin) throw new Error('CSS относится к другому стейджу');
+      if (fileOrigin !== origin) throw new Error('CSS относится к другому сайту');
       if (!/^[\w-]+$/.test(theme)) throw new Error('В CSS не указана базовая тема');
     }
     // Comments contain no data needed for declarations; base64 image URLs contain no comments.
@@ -76,6 +81,11 @@ globalThis.OsnovaCSS = {
       count++;
     }
     if (!theme || (!metadata && !count)) throw new Error('В файле нет палитры темы');
+    if (adapter) {
+      const css = adapter[1].replace(/\/\*[\s\S]*?\*\//g, '').trim();
+      const expected = OsnovaTokens.backgroundCSS(theme, changes).trim();
+      if (css !== expected && css !== expected.replaceAll(' background-attachment: fixed !important;', '')) throw new Error('Изменены правила фона страницы');
+    }
     return { version: 1, origin: fileOrigin, theme, profileName, changes };
   }
 };

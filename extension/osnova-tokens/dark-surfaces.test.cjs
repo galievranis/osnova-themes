@@ -1,0 +1,42 @@
+const assert = require('node:assert/strict');
+require('./preset-palettes.js');require('./presets.js');
+const lum = value => [1,3,5].map(i=>parseInt(value.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+(async()=>{
+ const origin='https://dtf.ru',key=`osnova-tokens:v1:${origin}:showcase-movies`;
+ const previous={ '--theme-color-popover-background':'#1F1F1F','--theme-color-check-background':'#1E1B22','--theme-color-accent':'#123456' };
+ const data={ [key]:{light:{'--theme-color-check-background':'#ABCDEF'},dark:{...previous},enabled:false,neutralPaletteRevision:1,moviesAccentRevision:2,brandPaletteRevision:1,menuHoverRevision:1} };
+ const storage={async get(k){return{[k]:data[k]}},async set(v){Object.assign(data,v)}};
+ await OsnovaPresets.ensure(storage,origin,x=>x);
+ const preset=OsnovaPresetPalettes.find(p=>p.id==='showcase-movies');
+ assert.equal(data[key].dark['--theme-color-popover-background'],preset.dark['--theme-color-popover-background']);
+ assert.equal(data[key].dark['--theme-color-check-background'],preset.dark['--theme-color-check-background']);
+ assert.equal(data[key].dark['--theme-color-accent'],'#123456');
+ assert.equal(data[key].light['--theme-color-check-background'],'#ABCDEF');
+ assert.equal(data[key].enabled,false);
+ assert.equal(data[key].darkSurfacesBackup['--theme-color-popover-background'],'#1F1F1F');
+ data[key].darkSurfacesRevision = 1;
+ data[key].dark['--theme-color-popover-background'] = '#332F36';
+ await OsnovaPresets.ensure(storage,origin,x=>x);
+ assert.equal(data[key].dark['--theme-color-popover-background'],preset.dark['--theme-color-popover-background']);
+ assert.equal(data[key].darkSurfacesRevision,2);
+ assert.equal(data[key].darkSurfacesBackup['--theme-color-popover-background'],'#1F1F1F');
+ assert.equal(data[key].darkSurfacesBackups[1]['--theme-color-popover-background'],'#332F36');
+ data[key].dark['--theme-color-popover-background']='#987654';
+ await OsnovaPresets.ensure(storage,origin,x=>x);
+ assert.equal(data[key].dark['--theme-color-popover-background'],'#987654');
+ let checked=0;
+ for(const p of OsnovaPresetPalettes.filter(p=>p.id.startsWith('showcase-'))){
+  const d=p.dark, bg=d['--theme-color-popover-background'];
+  const rgb=[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16));
+  if(Math.max(...rgb)-Math.min(...rgb)<=3)continue;
+  const island=d['--theme-color-background-content'],fill=d['--theme-color-check-background'];
+  assert.ok(lum(bg)<lum(island),p.id);
+  assert.ok(contrast(fill,bg)>=3.1,p.id);
+  assert.ok(contrast(fill,island)>=3.1,p.id);
+  for(const name of ['text-primary','text-secondary','text-tertiary'])assert.ok(contrast(d['--theme-color-'+name],bg)>=4.5,p.id+'/'+name);
+  checked++;
+ }
+ assert.ok(checked>=10);
+ console.log(`Passed: ${checked} dark palettes; darkened tinted popovers, raised controls, contrast, one-time migration, backup and saved edits.`);
+})().catch(e=>{console.error(e);process.exitCode=1});

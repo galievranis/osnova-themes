@@ -10,9 +10,9 @@ const api = OsnovaTokens;
 function showError(error) { $('error').hidden = !error; $('error').textContent = error || ''; }
 async function request(type = 'get', extra = {}) {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab) throw new Error('Откройте вкладку стейджа.');
+  if (!tab) throw new Error('Открой вкладку dtf.ru или vc.ru.');
   const result = await chrome.tabs.sendMessage(tab.id, { target: 'osnova-tokens', type, ...extra }).catch(() => {
-    throw new Error('Откройте themes-gta.dtf.osnova.app и обновите страницу после установки расширения.');
+    throw new Error('Открой dtf.ru или vc.ru и обнови страницу после установки расширения.');
   });
   if (!result?.ok) throw new Error(result?.error || 'Нет ответа от страницы');
   if (tabId !== tab.id || state?.theme !== result.data.theme) { followSite = true; mode = result.data.mode; }
@@ -155,7 +155,7 @@ $('import').onclick = () => $('file').click();
 $('file').onchange = async () => {
   try {
     const file = $('file').files[0]; if (!file) return;
-    if (file.size > 8000000) throw new Error('Файл слишком большой');
+    if (file.size > 32000000) throw new Error('Файл слишком большой');
     await request();
     const data = OsnovaCSS.import(await file.text(), state.origin);
     await request('import', { data }); render(); $('status').textContent = 'Обе схемы импортированы и сохранены';
@@ -207,11 +207,11 @@ $('pattern').onchange = async () => {
   const id = $('pattern').value;
   if (id === 'upload') { $('pattern-file').click(); renderPattern(); return; }
   if (id === 'original') {
-    try { for (const name of ['--theme-image-pattern', '--theme-opacity-pattern']) await request('set', { mode, name, value: null }); render(); } catch (error) { showError(error.message); }
+    try { for (const name of ['--theme-image-pattern', '--theme-opacity-pattern', '--theme-display-pattern']) await request('set', { mode, name, value: null }); render(); } catch (error) { showError(error.message); }
     return;
   }
-  if (id === 'none') { await setPattern({ '--theme-opacity-pattern': '0' }); return; }
-  await setPattern({ '--theme-image-pattern': `url("${chrome.runtime.getURL(`patterns/${id}.svg`)}")`, '--theme-size-pattern': `${$('pattern-size').value || 550}px`, '--theme-opacity-pattern': String(Number($('pattern-opacity').value || (mode === 'light' ? 10 : 15)) / 100) });
+  if (id === 'none') { await setPattern({ '--theme-opacity-pattern': '0', '--theme-display-pattern': 'none' }); return; }
+  await setPattern({ '--theme-display-pattern': 'block', '--theme-image-pattern': `url("${chrome.runtime.getURL(`patterns/${id}.svg`)}")`, '--theme-size-pattern': `${$('pattern-size').value || 550}px`, '--theme-opacity-pattern': String(Number($('pattern-opacity').value || (mode === 'light' ? 10 : 15)) / 100) });
 };
 for (const id of ['pattern-color', 'pattern-color-2', 'pattern-gradient']) $(id).onchange = () => {
   const ui = OsnovaPatternState.change(patternState(), {
@@ -223,7 +223,7 @@ for (const id of ['pattern-color', 'pattern-color-2', 'pattern-gradient']) $(id)
 $('pattern-size').onchange = () => { const n = Number($('pattern-size').value); if (n >= 20 && n <= 2000) setPattern({ '--theme-size-pattern': `${n}px` }); };
 $('pattern-opacity').onchange = () => { const n = Number($('pattern-opacity').value); if (n >= 0 && n <= 100) setPattern({ '--theme-opacity-pattern': String(n / 100) }); };
 $('pattern-reset').onclick = async () => {
-  try { for (const name of ['--theme-image-pattern', '--theme-gradient-pattern', '--theme-size-pattern', '--theme-opacity-pattern']) await request('set', { mode, name, value: null }); render(); } catch (error) { showError(error.message); }
+  try { for (const name of ['--theme-image-pattern', '--theme-gradient-pattern', '--theme-size-pattern', '--theme-opacity-pattern', '--theme-display-pattern']) await request('set', { mode, name, value: null }); render(); } catch (error) { showError(error.message); }
 };
 function dataUrl(blob) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).replace(/^data:image\/svg\+xml[^,]*;base64,/, 'data:image/svg+xml;base64,')); reader.onerror = reject; reader.readAsDataURL(blob); }); }
 $('pattern-file').onchange = async () => {
@@ -240,7 +240,7 @@ $('pattern-file').onchange = async () => {
       }
       blob = new Blob([new XMLSerializer().serializeToString(doc)], { type: 'image/svg+xml' });
     } else if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) throw new Error('Поддерживаются SVG, PNG, JPEG и WebP');
-    await setPattern({ '--theme-image-pattern': `url("${await dataUrl(blob)}")`, '--theme-opacity-pattern': mode === 'light' ? '.1' : '.15', '--theme-size-pattern': '550px' });
+    await setPattern({ '--theme-display-pattern': 'block', '--theme-image-pattern': `url("${await dataUrl(blob)}")`, '--theme-opacity-pattern': mode === 'light' ? '.1' : '.15', '--theme-size-pattern': '550px' });
   } catch (error) { showError(error.message); }
   finally { $('pattern-file').value = ''; }
 };
@@ -248,7 +248,7 @@ async function portableChanges() {
   const result = changes();
   for (const scheme of ['light', 'dark']) {
     const value = result[scheme]['--theme-image-pattern'];
-    const match = value?.match(/chrome-extension:\/\/[^/]+\/patterns\/(gta|games|dtf)\.svg/);
+    const match = value?.match(/chrome-extension:\/\/[^/]+\/patterns\/(gta|games|dtf|showcase-[a-z0-9-]+)\.svg/);
     if (match) {
       const response = await fetch(chrome.runtime.getURL(`patterns/${match[1]}.svg`));
       if (!response.ok) throw new Error('Не удалось встроить рисунок в экспорт');

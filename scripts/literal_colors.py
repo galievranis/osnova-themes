@@ -9,7 +9,7 @@ def literal_palette(tokens, primitives=None):
 
     def color(value, stack=()):
         value = value.strip()
-        ref = re.fullmatch(r'var\((--[\w-]+)\)', value)
+        ref = re.fullmatch(r'var\(\s*(--[\w-]+)\s*\)', value)
         if ref:
             key = ref[1]
             if key in stack:
@@ -42,7 +42,7 @@ def literal_palette(tokens, primitives=None):
         if key.startswith('--theme-color-'):
             result[key] = css(color(value)) if 'color-mix(' in value or 'var(' in value else value
         elif 'gradient' in key:
-            result[key] = re.sub(r'var\((--[\w-]+)\)', lambda m: css(color(m[0])), value)
+            result[key] = re.sub(r'var\(\s*(--[\w-]+)\s*\)', lambda m: css(color(m[0])) if m[1] in values else m[0], value)
         else:
             result[key] = value
     return result

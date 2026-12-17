@@ -224,12 +224,12 @@
 
   const pageGradients = {
     'vc-future': {
-      light: 'linear-gradient(135deg, #DEE8FF 0%, #EFE2FA 50%, #DCEBF5 100%)',
-      dark: 'linear-gradient(135deg, #111C30 0%, #1D142C 50%, #0C2028 100%)',
+      light: 'linear-gradient(135deg, #D2E1FF 0%, #E9D2FB 50%, #CDEAF6 100%)',
+      dark: 'linear-gradient(135deg, #15243D 0%, #291A40 50%, #10303B 100%)',
     },
     'vc-transport': {
-      light: 'linear-gradient(135deg, #DDEAF1 0%, #E5EFEA 48%, #F2E3CB 100%)',
-      dark: 'linear-gradient(135deg, #101C26 0%, #112120 48%, #241C14 100%)',
+      light: 'radial-gradient(60% 70% at 50% 50%, #F2E3CB 15%, #E5EFEA 55%, #DDEAF1 100%)',
+      dark: 'radial-gradient(60% 70% at 50% 50%, #241C14 15%, #112120 55%, #101C26 100%)',
     },
     'vc-market': {
       light: 'radial-gradient(60% 70% at 50% 50%, #FFF9ED 15%, #F2DACB 100%)',
@@ -363,9 +363,21 @@
   });
 
   function resolveHex(tokens, token) {
-    const value = tokens[token];
-    const alias = /^var\((--[\w-]+)\)$/.exec(value);
-    return alias ? resolveHex(tokens, alias[1]) : value;
+    const resolve = value => {
+      const alias = /^var\((--[\w-]+)\)$/.exec(value);
+      if (alias) return resolve(tokens[alias[1]]);
+      if (value === 'white') return '#FFFFFF';
+      if (value === 'black') return '#000000';
+      const blend = /^color-mix\(in srgb, (.+) ([\d.]+)%, (.+)\)$/.exec(value);
+      if (blend) {
+        const a = resolve(blend[1]), b = resolve(blend[3]);
+        if (/^#[0-9a-f]{6}$/i.test(a) && /^#[0-9a-f]{6}$/i.test(b)) {
+          return mixHex(b, a, Number(blend[2]) / 100);
+        }
+      }
+      return value;
+    };
+    return resolve(tokens[token]);
   }
 
   const channels = hex => hex.slice(1).match(/.{2}/g).map(channel => Number.parseInt(channel, 16));
@@ -538,18 +550,6 @@
           ? patternTokens[opacity] : `${patternSettings.opacity}%`;
       }
     }
-    if (!custom && mode === 'dark' && !['classic', 'contrast', 'vc-classic', 'vc-contrast'].includes(themeId)) {
-      const surface = resolveHex(tokens, '--theme-color-background-content');
-      if (/^#[0-9a-f]{6}$/i.test(surface)) {
-        const ink = resolveHex(tokens, '--theme-color-text-primary');
-        if (/^#[0-9a-f]{6}$/i.test(ink)) {
-          const direction = luminance(ink) > luminance(surface) ? '#FFFFFF' : '#000000';
-          tokens['--theme-color-field-background'] = mixHex(surface, direction, 0.07);
-          tokens['--theme-color-field-background-hover'] = mixHex(surface, direction, 0.11);
-          tokens['--theme-color-field-background-disabled'] = mixHex(surface, direction, 0.03);
-        }
-      }
-    }
     return tokens;
   }
 
@@ -600,7 +600,7 @@
     const palette = themeTokens(selectedTheme, mode);
     document.body.style.backgroundImage = pageGradients[selectedTheme]?.[mode] || '';
     const headerColor = resolveHex(palette, '--theme-color-brand-header');
-    const whiteWriteButton = /^#[0-9a-f]{6}$/i.test(headerColor)
+    const whiteWriteButton = custom && /^#[0-9a-f]{6}$/i.test(headerColor)
       && luminance(headerColor) <= 1.05 / 3 - 0.05;
     root.toggleAttribute('data-white-write-button', whiteWriteButton);
     root.toggleAttribute('data-muted-choice-controls', ['new-year', 'vc-new-year', 'movies', 'kojima', 'music', 'paper', 'tarantino', 'vc-future', 'vc-transport', 'vc-market', 'vc-money', 'vc-science', 'vc-memes'].includes(selectedTheme));
@@ -621,7 +621,13 @@
     }
     const surface = resolveHex(palette, '--theme-color-background-content');
     if (/^#[0-9a-f]{6}$/i.test(surface)) {
-      const radioFill = selectedTheme === 'tarantino' && mode === 'light' ? '#9D8E78' : surface;
+      const themedRadio = resolveHex(palette, '--theme-color-radio-outline');
+      const softControl = resolveHex(palette, '--theme-color-check-background');
+      const isTinted = value => /^#[0-9a-f]{6}$/i.test(value)
+        && Math.max(...[1, 3, 5].map(i => parseInt(value.slice(i, i + 2), 16)))
+          - Math.min(...[1, 3, 5].map(i => parseInt(value.slice(i, i + 2), 16))) > 3;
+      const radioFill = selectedTheme === 'tarantino' && mode === 'light' ? '#9D8E78'
+        : isTinted(themedRadio) ? themedRadio : isTinted(softControl) ? softControl : surface;
       palette['--appearance-radio-fill'] = readableColor(radioFill, surface, 3.1);
     }
     const nativeScheme = custom ? (luminance(surface) < 0.179 ? 'dark' : 'light') : mode;

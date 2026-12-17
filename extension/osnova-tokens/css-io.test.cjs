@@ -28,3 +28,7 @@ assert.ok(safari.includes('<meta name="theme-color" content="#123456" media="(pr
 assert.deepEqual(JSON.parse(JSON.stringify(io.import(safari, origin))), data, 'HTML integration notes do not affect palette import');
 assert.ok(!io.export({ ...data, browserColors: { light: '\"/><script>' } }).includes('<script>'));
 console.log('Passed: Safari colors for both schemes, safe HTML examples, CSS import compatibility.');
+
+const headerData = { ...data, changes: { light: { '--theme-color-header-icon': '#FFFFFF' }, dark: { '--theme-color-header-icon': '#FFEAF2' } } };
+assert.deepEqual(JSON.parse(JSON.stringify(io.import(io.export(headerData), origin))), headerData, 'header token survives CSS export and import in both schemes');
+assert.ok(!io.export(headerData).includes('.header__logo'), 'developer export stays token-only');

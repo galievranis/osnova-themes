@@ -1,6 +1,10 @@
 """Collect the ready-to-share theme catalog for the site build."""
 import json
 import re
+from brand_palette import brand_palette
+from neutral_palette import neutral_palette
+
+FLOATING_DARK_SHADOW = '0 4px 20px rgba(0, 0, 0, .32), 0 0 0 1px rgba(255, 255, 255, .08)'
 
 
 def read_json(path):
@@ -72,6 +76,19 @@ def published_themes(root, catalog='themes.json'):
                         **(theme_tints(mode) if source_name == 'appearance-classic' else {}),
                         **overrides.get(mode, {})}
                  for mode in ('light', 'dark') if mode in base or mode in overrides}
+        if key not in ('classic', 'contrast', 'vc-classic', 'vc-contrast'):
+            hover = '--theme-color-popover-item-background-selected-hover'
+            for mode, tokens in modes.items():
+                if hover not in overrides.get(mode, {}) and '--theme-color-popover-item-background-selected' in tokens:
+                    towards = 'white' if mode == 'dark' else 'black'
+                    tokens[hover] = f'color-mix(in srgb, var(--theme-color-popover-item-background-selected) 96%, {towards})'
+        if key not in ('classic', 'contrast', 'vc-classic', 'vc-contrast'):
+            modes = {mode: neutral_palette(brand_palette(tokens, grays), grays, mode)
+                     for mode, tokens in modes.items()}
+            for tokens in modes.values():
+                tokens['--theme-color-on-negative'] = '#FFFFFF'
+        if 'dark' in modes:
+            modes['dark']['--theme-shadow-floating'] = FLOATING_DARK_SHADOW
         if not modes or any(not tokens for tokens in modes.values()):
             raise ValueError(f'Provide tokens for at least one mode of {key}')
         values = []

@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict');require('./preset-palettes.js');require('./presets.js');
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+(async()=>{
+ const p=OsnovaPresetPalettes.find(p=>p.id==='showcase-movies');
+ assert.equal(p.dark['--theme-color-on-fill'],'#FFFFFF');
+ for(const n of ['accent','accent-strong','accent-strongest'])assert.ok(ratio(p.dark['--theme-color-'+n],'#FFFFFF')>=4.5,n);
+ const fills=['button-minimal','button-minimal-hover','button-minimal-pressed'].map(n=>p.dark['--theme-color-'+n]);
+ assert.ok(lum(fills[0])>lum(p.dark['--theme-color-background-content']));
+ assert.ok(lum(fills[1])>lum(fills[0])&&lum(fills[2])>lum(fills[1]));
+ for(const fill of fills)assert.ok(ratio(fill,p.dark['--theme-color-text-primary'])>=4.5);
+ assert.equal(p.dark['--theme-color-round-button-background'],fills[0]);
+ const origin='https://dtf.ru',key=`osnova-tokens:v1:${origin}:showcase-movies`;
+ const old={'--theme-color-accent':'#BFA0F2','--theme-color-on-fill':'#21152F','--theme-color-background-content':'#2A262E'};
+ const data={[key]:{moviesAccentRevision:1,neutralPaletteRevision:1,darkSurfacesRevision:2,skeletonPaletteRevision:1,brandPaletteRevision:1,menuHoverRevision:1,negativeTextRevision:1,enabled:false,light:{'--theme-color-accent':'#123456'},dark:{...old}}};
+ const storage={async get(k){return{[k]:data[k]}},async set(v){Object.assign(data,v)}};
+ await OsnovaPresets.ensure(storage,origin,x=>x);
+ assert.equal(data[key].light['--theme-color-accent'],'#123456');
+ assert.equal(data[key].dark['--theme-color-on-fill'],'#FFFFFF');
+ assert.equal(data[key].dark['--theme-color-background-content'],'#2A262E');
+ assert.equal(data[key].moviesAccentBackup['--theme-color-accent'],'#BFA0F2');
+ assert.equal(data[key].enabled,false);
+ assert.equal(data[key].dark['--theme-color-button-minimal'],fills[0]);
+ data[key].dark['--theme-color-button-minimal']='#123456';
+ await OsnovaPresets.ensure(storage,origin,x=>x);
+ assert.equal(data[key].dark['--theme-color-button-minimal'],'#123456');
+ console.log('Passed: trial primary button white-text contrast in all states, dark-only migration and backup.');
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -8,11 +8,13 @@ function style(values) {
   const result = { ...values, getPropertyValue: name => values[name] || '', [Symbol.iterator]: function* () { yield* Object.keys(values); } };
   return result;
 }
-async function page(saved = {}) {
+async function page(saved = {}, origin = 'https://themes-gta.dtf.osnova.app', options = {}) {
   const attributes = { 'data-theme': 'gta', 'data-color-mode': 'light' };
   const listeners = [];
   const storageListeners = [];
   const observers = [];
+  const observerHandles = [];
+  const documentHandlers = new Map();
   const eventHandlers = new Map();
   const root = {
     dataset: { theme: 'gta', colorMode: 'light' }, style: style({}), parentElement: null, append() {},
@@ -29,10 +31,10 @@ async function page(saved = {}) {
     { selectorText: '.component', style: style({ '--local-color': '#123456' }) }
   ] };
   const context = {
-    console, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
-    location: { origin: 'https://themes-gta.dtf.osnova.app' },
-    document: { documentElement: root, head: { append() {} }, createElement: tag => tag === 'style' ? override : { style: {}, setAttribute() {}, remove() {} }, styleSheets: [sheet], addEventListener() {} },
-    MutationObserver: class { constructor(fn) { observers.push(fn); } observe() {} },
+    console: options.console || console, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
+    location: { origin },
+    document: { documentElement: root, head: { append() {} }, createElement: tag => tag === 'style' ? override : { style: {}, setAttribute() {}, remove() {} }, styleSheets: [sheet], addEventListener(name, fn) { documentHandlers.set(name, fn); }, removeEventListener(name) { documentHandlers.delete(name); } },
+    MutationObserver: class { constructor(fn) { observers.push(fn); observerHandles.push(this); } observe() {} disconnect() { this.disconnected = true; } },
     CSSRule: { MEDIA_RULE: 4, SUPPORTS_RULE: 12 }, CSS: { supports: () => true }, matchMedia: () => ({ matches: true }),
     getComputedStyle() {
       const values = { '--theme-gradient-pattern': 'linear-gradient(#112233, #445566)', '--gray-0': '#000000', '--theme-color-text': root.dataset.colorMode === 'dark' ? '#ffffff' : '#000000', '--theme-color-accent': root.dataset.colorMode === 'dark' ? '#88aaff' : '#0055cc' };
@@ -40,18 +42,19 @@ async function page(saved = {}) {
     },
     window: { addEventListener: (name, fn) => eventHandlers.set(name, fn), removeEventListener: name => eventHandlers.delete(name) },
     chrome: {
-      runtime: { sendMessage: async () => ({ ok: true }), onMessage: { addListener(fn) { listeners.push(fn); } } },
+      runtime: { sendMessage: options.sendMessage || (async () => ({ ok: true })), onMessage: { addListener(fn) { listeners.push(fn); } } },
       storage: {
-        local: { async get(key) { return { [key]: saved[key] }; }, async set(data) { Object.assign(saved, data); for (const fn of storageListeners) fn(Object.fromEntries(Object.entries(data).map(([key, newValue]) => [key, { newValue }])), 'local'); } },
+        local: { async get(key) { if (options.get) return options.get(key); return { [key]: saved[key] }; }, async set(data) { Object.assign(saved, data); for (const fn of storageListeners) fn(Object.fromEntries(Object.entries(data).map(([key, newValue]) => [key, { newValue }])), 'local'); } },
         onChanged: { addListener(fn) { storageListeners.push(fn); } }
       }
     }
   };
   vm.createContext(context); vm.runInContext(sources('core.js'), context); vm.runInContext(sources('content.js'), context);
   await tick();
-  return { context, root, override, saved, eventHandlers, async send(type, extra = {}) { return new Promise(resolve => listeners[0]({ target: 'osnova-tokens', type, ...extra }, {}, resolve)); } };
+  return { context, root, override, saved, eventHandlers, observers, observerHandles, documentHandlers, listeners, async send(type, extra = {}) { return new Promise(resolve => listeners[0]({ target: 'osnova-tokens', type, ...extra }, {}, resolve)); } };
 }
-(async () => {
+module.exports = { page };
+if (require.main === module) (async () => {
   const p = await page();
   let result = await p.send('get');
   assert.equal(result.ok, true);
@@ -134,6 +137,32 @@ async function page(saved = {}) {
   assert.equal((await patternReloaded.send('get')).data.patternUI.light.gradient, patternUI.gradient, 'disabled gradient memory survives a page reload');
   await p.send('set', { mode: 'light', name: '--theme-gradient-pattern', value: null });
   assert.equal((await p.send('get')).data.patternUI.light, undefined, 'reset clears stale pattern editor preferences');
+  const headerPage = await page();
+  assert.ok((await headerPage.send('get')).data.names.includes('--theme-color-header-icon'));
+  assert.ok(!headerPage.override.textContent.includes('.header__logo'), 'native header remains untouched until token is edited');
+  const headerResult = await headerPage.send('set', { mode: 'light', name: '--theme-color-header-icon', value: '#FFF0F8' });
+  assert.equal(headerResult.ok, true, 'new token is editable before the site defines it');
+  assert.match(headerPage.override.textContent, /\.header__logo/);
+  assert.match(headerPage.override.textContent, /--theme-color-header-icon:#FFF0F8/);
+  assert.ok(!headerPage.override.textContent.includes('--theme-color-text-primary:'), 'page text is not recolored');
+  const headerReload = await page(headerPage.saved);
+  assert.equal((await headerReload.send('get')).data.edits.light['--theme-color-header-icon'], '#FFF0F8');
+  await headerPage.send('enabled', { value: false });
+  assert.equal(headerPage.override.textContent, '', 'turning off restores native header');
+  await headerPage.send('enabled', { value: true });
+  await headerPage.send('set', { mode: 'light', name: '--theme-color-header-icon', value: null });
+  assert.ok(!headerPage.override.textContent.includes('.header__logo'), 'reset restores native header mapping');
+  const shared = {};
+  const dtf = await page(shared, 'https://dtf.ru');
+  const vc = await page(shared, 'https://vc.ru');
+  assert.equal((await dtf.send('get')).data.origin, 'https://dtf.ru');
+  await dtf.send('set', { mode: 'light', name: '--theme-color-accent', value: '#123456' });
+  assert.equal((await vc.send('get')).data.edits.light['--theme-color-accent'], undefined);
+  await vc.send('set', { mode: 'light', name: '--theme-color-accent', value: '#654321' });
+  assert.equal((await dtf.send('get')).data.edits.light['--theme-color-accent'], '#123456');
+  assert.equal((await vc.send('get')).data.edits.light['--theme-color-accent'], '#654321');
+  assert.equal((await (await page(shared, 'https://dtf.ru')).send('get')).data.edits.light['--theme-color-accent'], '#123456');
+  console.log('Passed: DTF and vc.ru production persistence and isolation;');
   console.log('Passed: saved pattern UI, reload persistence and reset;');
   console.log('Passed: inspector control siblings and transitive aliases;');
   console.log('Passed: custom themes, profile isolation, profile persistence, rename, named import, safe pattern values;');

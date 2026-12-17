@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "[PD] Osnova Tokens",
-  "description": "Редактор CSS-токенов стейджа: две схемы, автосохранение и экспорт изменений.",
-  "version": "0.6.1",
+  "description": "Редактор CSS-токенов DTF и vc.ru: две схемы, автосохранение и экспорт изменений.",
+  "version": "0.7.17",
   "minimum_chrome_version": "116",
   "permissions": [
     "storage",
@@ -20,7 +20,9 @@
   "content_scripts": [
     {
       "matches": [
-        "https://themes-gta.dtf.osnova.app/*"
+        "https://themes-gta.dtf.osnova.app/*",
+        "https://dtf.ru/*",
+        "https://vc.ru/*"
       ],
       "js": [
         "core.js",
@@ -38,7 +40,9 @@
         "patterns/*.svg"
       ],
       "matches": [
-        "https://themes-gta.dtf.osnova.app/*"
+        "https://themes-gta.dtf.osnova.app/*",
+        "https://dtf.ru/*",
+        "https://vc.ru/*"
       ]
     }
   ]

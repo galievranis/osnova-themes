@@ -23,6 +23,40 @@
   let ready = Promise.resolve();
   let serial = Promise.resolve();
   let scanTimer;
+  let stopped = false;
+  let backgroundError = null;
+  const contextInvalidated = error => /extension context invalidated/i.test(error?.message || String(error));
+
+  function stopOldContext() {
+    stopped = true;
+    clearTimeout(scanTimer);
+    themeObserver.disconnect();
+    stylesheetObserver.disconnect();
+    document.removeEventListener('load', stylesheetLoaded, true);
+    stopInspect();
+  }
+
+  function backgroundFailure(error) {
+    if (contextInvalidated(error)) stopOldContext();
+    else {
+      backgroundError = error;
+      console.error('[Osnova Tokens]', error);
+    }
+  }
+
+  function queue(task) {
+    if (stopped) return;
+    ready = ready.then(async () => {
+      if (stopped) return;
+      await task();
+      backgroundError = null;
+    }).catch(backgroundFailure);
+  }
+
+  function respondSafely(respond, message) {
+    try { respond(message); }
+    catch (error) { backgroundFailure(error); }
+  }
 
   function rules() {
     const list = [];
@@ -79,6 +113,12 @@
           if (value) baseline[mode][name] = value;
         }
         for (const name of root.style) if (name.startsWith('--')) raw[mode][name] = root.style.getPropertyValue(name).trim();
+        // Proposed header token: expose it even before the site's CSS defines it.
+        if (!baseline[mode]['--theme-color-header-icon']) {
+          baseline[mode]['--theme-color-header-icon'] = baseline[mode]['--theme-color-text-primary'] || '#000000';
+          raw[mode]['--theme-color-header-icon'] = 'var(--theme-color-text-primary)';
+        }
+        found.add('--theme-color-header-icon');
       }
     } finally {
       if (previous === null) root.removeAttribute('data-color-mode');
@@ -95,7 +135,7 @@
       const body = Object.entries(store[mode] || {}).filter(([name, value]) => Object.hasOwn(baseline[mode], name) && api.validate(name, value))
         .map(([name, value]) => `${name}:${value} !important;`).join('');
       return `:root:root:root[data-theme="${theme}"][data-color-mode="${mode}"]{${body}}`;
-    }).join('\n');
+    }).join('\n') + (store.enabled === false ? '' : '\n' + api.headerCSS(theme, store) + '\n' + api.backgroundCSS(theme, store));
   }
 
   async function loadTheme(initial = false) {
@@ -253,7 +293,7 @@
       origin: location.origin, theme, mode, names, baseline, raw, blocked,
       profileId, profileName: profile()?.name || null, profiles: library.profiles, inspecting, inspection,
       edits: { light: store.light, dark: store.dark }, patternUI: store.patternUI || {}, enabled: store.enabled !== false,
-      effective: Object.fromEntries(names.map(name => [name, computed.getPropertyValue(name).trim()]))
+      effective: Object.fromEntries(names.map(name => [name, computed.getPropertyValue(name).trim() || baseline[mode][name]]))
     };
   }
 
@@ -261,6 +301,8 @@
     if (message?.target !== 'osnova-tokens') return;
     serial = serial.catch(() => {}).then(async () => {
       await ready;
+      if (stopped) throw new Error('Расширение было перезагружено. Обнови страницу сайта и открой панель заново.');
+      if (backgroundError) throw backgroundError;
       if (theme !== (root.dataset.theme || 'classic')) await loadTheme();
       if (message.expected && (message.expected.theme !== theme || message.expected.profileId !== profileId)) throw new Error('Тема изменилась — откройте редактор цвета заново');
       if (message.type === 'create-profile') {
@@ -322,7 +364,7 @@
       else if (message.type === 'rescan') scan();
       else if (message.type === 'import') {
         const data = message.data;
-        if (data?.version !== 1 || data.theme !== theme || data.origin !== location.origin) throw new Error('Файл относится к другому стейджу или теме');
+        if (data?.version !== 1 || data.theme !== theme || data.origin !== location.origin) throw new Error('Файл относится к другому сайту или теме');
         const next = { light: {}, dark: {} };
         for (const mode of ['light', 'dark']) {
           if (!data.changes?.[mode] || typeof data.changes[mode] !== 'object' || Array.isArray(data.changes[mode])) throw new Error('Неверный формат палитры');
@@ -344,30 +386,39 @@
       }
       return { ...snapshot(), ...(message.type === 'export-info' ? { browserColors: browserColors() } : {}), ...(message.type === 'audit-contrast' ? { contrastAudit: OsnovaContrast.audit() } : {}) };
     });
-    serial.then(data => respond({ ok: true, data }), error => respond({ ok: false, error: error.message }));
+    serial.then(data => respondSafely(respond, { ok: true, data }), error => {
+      if (contextInvalidated(error)) stopOldContext();
+      respondSafely(respond, { ok: false, error: stopped
+        ? 'Расширение было перезагружено. Обнови страницу сайта и открой панель заново.' : error.message });
+    });
     return true;
   });
 
-  new MutationObserver(() => {
-    if (theme !== (root.dataset.theme || 'classic')) ready = ready.then(loadTheme);
-  }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-color-mode'] });
+  const themeObserver = new MutationObserver(() => {
+    if (theme !== (root.dataset.theme || 'classic')) queue(() => loadTheme());
+  });
+  themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-color-mode'] });
   // Lazy-loaded CSS can introduce tokens as the user navigates through the SPA.
-  new MutationObserver(records => {
+  const stylesheetObserver = new MutationObserver(records => {
+    if (stopped) return;
     if (records.some(record => [...record.addedNodes].some(node => node.nodeType === 1 &&
       (node.matches('style,link[rel="stylesheet"]') || node.querySelector('style,link[rel="stylesheet"]'))))) {
       clearTimeout(scanTimer);
-      scanTimer = setTimeout(() => { ready = ready.then(() => { scan(); }); }, 300);
+      scanTimer = setTimeout(() => { queue(() => scan()); }, 300);
     }
-  }).observe(document.head, { childList: true, subtree: true });
-  document.addEventListener('load', event => {
-    if (event.target.matches?.('link[rel="stylesheet"]')) ready = ready.then(() => { scan(); });
-  }, true);
+  });
+  stylesheetObserver.observe(document.head, { childList: true, subtree: true });
+  function stylesheetLoaded(event) {
+    if (event.target.matches?.('link[rel="stylesheet"]')) queue(() => scan());
+  }
+  document.addEventListener('load', stylesheetLoaded, true);
   chrome.storage.onChanged.addListener((changes, area) => {
+    if (stopped) return;
     const change = changes[storageKey()];
     if (area === 'local' && change) {
       store = { light: {}, dark: {}, enabled: true, ...change.newValue };
       apply();
     }
   });
-  ready = loadTheme(true);
+  queue(() => loadTheme(true));
 })();

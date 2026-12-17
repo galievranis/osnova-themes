@@ -1,0 +1,22 @@
+const assert = require('node:assert/strict');
+require('./preset-palettes.js');
+require('./presets.js');
+(async () => {
+  const origin = 'https://dtf.ru';
+  const key = `osnova-tokens:v1:${origin}:showcase-movies`;
+  const saved = { [key]: { moviesAccentRevision: 2, brandPaletteRevision: 1, menuHoverRevision: 1, light: { '--theme-color-field-background': '#EDEDED', '--theme-color-accent': '#123456' }, dark: { '--theme-color-field-background': '#123456' }, enabled: false } };
+  const storage = { async get(k) { return { [k]: saved[k] }; }, async set(v) { Object.assign(saved, v); } };
+  await OsnovaPresets.ensure(storage, origin, x => x);
+  const preset = OsnovaPresetPalettes.find(p => p.id === 'showcase-movies');
+  assert.equal(saved[key].light['--theme-color-field-background'], preset.light['--theme-color-field-background']);
+  assert.equal(saved[key].light['--theme-color-accent'], '#123456');
+  assert.equal(saved[key].dark['--theme-color-field-background'], '#123456', 'custom tinted field stays untouched');
+  assert.equal(saved[key].enabled, false);
+  saved[key].light['--theme-color-field-background'] = '#EDEDED';
+  await OsnovaPresets.ensure(storage, origin, x => x);
+  assert.equal(saved[key].light['--theme-color-field-background'], '#EDEDED', 'later manual gray edits survive');
+  const classic = OsnovaPresetPalettes.find(p => p.id === 'showcase-classic');
+  assert.equal(classic.light['--theme-color-field-background'], '#F5F5F5');
+  assert.equal(classic.dark['--theme-color-field-background'], '#2C2C2D');
+  console.log('Passed: inherited grays migrate once; custom colors, later gray edits, Classic and disabled state survive.');
+})().catch(e => { console.error(e); process.exitCode = 1; });

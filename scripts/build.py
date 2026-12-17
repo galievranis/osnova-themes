@@ -46,6 +46,12 @@ def build_showcase(output, themes, appearance_themes):
                     '--output', str(output)], check=True)
     shutil.copyfile(output / 'new-year-lab.html', output / 'index.html')
     relativize_html(output)
+    # Publish the same review table and handoff bundle delivered locally.
+    version = json.loads((root / 'extension/osnova-tokens/manifest.json').read_text())['version']
+    for name in ('theme-state-colors.html', f'osnova-themes-{version}.zip'):
+        artifact = root / 'exports' / name
+        if artifact.is_file():
+            shutil.copyfile(artifact, output / name)
     print(f'Built the theme showcase in {output.name}/')
 
 

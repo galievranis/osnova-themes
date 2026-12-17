@@ -685,7 +685,7 @@ body > .os-scrollbar { position: fixed; z-index: 99999; }
 
 .button--type-positive { --button-bg-color: var(--theme-color-positive); --button-bg-color-hover: var(--theme-color-positive-strong); --button-bg-color-active: var(--theme-color-positive-strongest); --button-text-color: var(--theme-color-on-fill); }
 
-.button--type-negative { --button-bg-color: var(--theme-color-negative); --button-bg-color-hover: var(--theme-color-negative-strong); --button-bg-color-active: var(--theme-color-negative-strongest); --button-text-color: var(--theme-color-on-fill); }
+.button--type-negative { --button-bg-color: var(--theme-color-negative); --button-bg-color-hover: var(--theme-color-negative-strong); --button-bg-color-active: var(--theme-color-negative-strongest); --button-text-color: var(--theme-color-on-negative); }
 
 .button--type-minimal { --button-bg-color: var(--theme-color-button-minimal); --button-bg-color-hover: var(--theme-color-button-minimal-hover); --button-bg-color-active: var(--theme-color-button-minimal-pressed); --button-text-color: var(--theme-color-text-primary); }
 
