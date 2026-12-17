@@ -50,7 +50,7 @@ const vm = require('node:vm');
         assert.ok(!/--classic-gray-|color-mix\(/.test(value), 'palettes have portable color values');
       }
       const image = preset[mode]['--theme-image-pattern'];
-      if (image) assert.ok(fs.existsSync(`${__dirname}/patterns/${image.slice(9)}.svg`));
+      if (image?.startsWith('@pattern:')) assert.ok(fs.existsSync(`${__dirname}/patterns/${image.slice(9)}.svg`));
     }
   }
   const musicKey = `osnova-tokens:v1:${origin}:showcase-music`;

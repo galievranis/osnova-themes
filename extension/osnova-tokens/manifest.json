@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "[PD] Osnova Tokens",
   "description": "Редактор CSS-токенов DTF и vc.ru: две схемы, автосохранение и экспорт изменений.",
-  "version": "0.7.17",
+  "version": "0.7.21",
   "minimum_chrome_version": "116",
   "permissions": [
     "storage",

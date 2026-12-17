@@ -788,7 +788,11 @@
       "--theme-color-on-fill": "#FFFFFF",
       "--theme-color-backdrop-pattern": "#4F5C73",
       "--theme-color-pattern-gradient-end": "#62576E",
-      "--theme-gradient-backdrop-pattern": "linear-gradient(135deg, var(--theme-color-backdrop-pattern), var(--theme-color-pattern-gradient-end))"
+      "--theme-gradient-backdrop-pattern": "linear-gradient(135deg, var(--theme-color-backdrop-pattern), var(--theme-color-pattern-gradient-end))",
+      "--theme-color-accent-subtle": "color-mix(in srgb, var(--theme-color-accent) 28%, var(--theme-color-background-content))",
+      "--theme-color-accent-subtlest": "color-mix(in srgb, var(--theme-color-accent) 12%, var(--theme-color-background-content))",
+      "--theme-color-accent-tint": "rgba(205, 68, 0, .12)",
+      "--theme-color-field-border-hover": "rgba(205, 68, 0, .28)"
     },
     "dark": {
       "--theme-color-button-primary": "#BD3D00",
@@ -809,7 +813,11 @@
       "--theme-gradient-backdrop-pattern": "linear-gradient(135deg, var(--theme-color-backdrop-pattern), var(--theme-color-pattern-gradient-end))",
       "--theme-color-background-content": "#292A2C",
       "--theme-color-text-secondary": "#A9ACAE",
-      "--theme-color-text-tertiary": "#999B9E"
+      "--theme-color-text-tertiary": "#999B9E",
+      "--theme-color-accent-subtle": "color-mix(in srgb, var(--theme-color-accent) 28%, var(--theme-color-background-content))",
+      "--theme-color-accent-subtlest": "color-mix(in srgb, var(--theme-color-accent) 12%, var(--theme-color-background-content))",
+      "--theme-color-accent-tint": "rgba(205, 68, 0, .12)",
+      "--theme-color-field-border-hover": "rgba(205, 68, 0, .28)"
     }
   }
 ]

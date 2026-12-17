@@ -218,7 +218,7 @@
 
   const patternedThemes = {
     music: 'music.svg', kojima: 'kojima.svg', movies: 'movies.svg', 'vc-legends': 'legends.svg#mask', games: 'games-pattern.svg', dtf: 'dtf-pattern.svg?v=2', gaming: 'gaming.svg', cats: 'cats.svg',
-    filippovost: 'premium.svg', gta: 'pattern-gta.svg', 'vc-money': 'money.svg', tarantino: 'tarantino.svg', 'vc-memes': 'memes.svg?v=2', 'vc-transport': 'transport.svg?v=2', 'vc-future': 'future.svg?v=2', 'vc-science': 'science.svg', 'vc-market': 'market.svg?v=2',
+    filippovost: 'premium.svg', gta: 'gta-production-pattern.png', 'vc-money': 'money.svg', tarantino: 'tarantino.svg', 'vc-memes': 'memes.svg?v=2', 'vc-transport': 'transport.svg?v=2', 'vc-future': 'future.svg?v=2', 'vc-science': 'science.svg', 'vc-market': 'market.svg?v=2',
     'new-year': 'new-year-dtf-inverted.svg', 'vc-new-year': 'new-year-vc-inverted.svg',
   };
 
@@ -603,6 +603,7 @@
     const whiteWriteButton = custom && /^#[0-9a-f]{6}$/i.test(headerColor)
       && luminance(headerColor) <= 1.05 / 3 - 0.05;
     root.toggleAttribute('data-white-write-button', whiteWriteButton);
+    root.toggleAttribute('data-production-palette', selectedTheme === 'gta');
     root.toggleAttribute('data-muted-choice-controls', ['new-year', 'vc-new-year', 'movies', 'kojima', 'music', 'paper', 'tarantino', 'vc-future', 'vc-transport', 'vc-market', 'vc-money', 'vc-science', 'vc-memes'].includes(selectedTheme));
     const brand = themeBrand(selectedTheme);
     const isVc = brand === 'vc';
@@ -620,7 +621,7 @@
       }
     }
     const surface = resolveHex(palette, '--theme-color-background-content');
-    if (/^#[0-9a-f]{6}$/i.test(surface)) {
+    if (selectedTheme !== 'gta' && /^#[0-9a-f]{6}$/i.test(surface)) {
       const themedRadio = resolveHex(palette, '--theme-color-radio-outline');
       const softControl = resolveHex(palette, '--theme-color-check-background');
       const isTinted = value => /^#[0-9a-f]{6}$/i.test(value)

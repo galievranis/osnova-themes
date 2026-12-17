@@ -660,16 +660,16 @@ DTF · Игры,dark,button-minimal,hover,"rgb(73, 67, 93)",none,"rgb(233, 241, 
 DTF · Игры,dark,button-minimal,pressed,"rgb(94, 86, 120)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-button-minimal
 DTF · Игры,dark,button-minimal,disabled,"rgb(59, 53, 77)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,0.5,--theme-color-button-minimal
 DTF · Игры,dark,button-transparent,default,"rgba(0, 0, 0, 0)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-button-transparent
-DTF · Игры,dark,button-transparent,hover,color(srgb 0.768627 1 0.219608 / 0.07),none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-button-transparent
-DTF · Игры,dark,button-transparent,pressed,color(srgb 0.768627 1 0.219608 / 0.11),none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-button-transparent
+DTF · Игры,dark,button-transparent,hover,"rgba(151, 130, 185, 0.12)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-button-transparent
+DTF · Игры,dark,button-transparent,pressed,"rgba(151, 130, 185, 0.18)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-button-transparent
 DTF · Игры,dark,button-transparent,disabled,"rgba(0, 0, 0, 0)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,0.5,--theme-color-button-transparent
-DTF · Игры,dark,button-subtle,default,color(srgb 0.200118 0.194549 0.220651),none,"rgb(196, 255, 56)","rgb(196, 255, 56)",0px,,1,--theme-color-button-subtle
-DTF · Игры,dark,button-subtle,hover,color(srgb 0.242008 0.253898 0.220574),none,"rgb(196, 255, 56)","rgb(196, 255, 56)",0px,,1,--theme-color-button-subtle
-DTF · Игры,dark,button-subtle,pressed,color(srgb 0.265945 0.287812 0.22053),none,"rgb(196, 255, 56)","rgb(196, 255, 56)",0px,,1,--theme-color-button-subtle
-DTF · Игры,dark,button-subtle,disabled,color(srgb 0.200118 0.194549 0.220651),none,"rgb(196, 255, 56)","rgb(196, 255, 56)",0px,,0.5,--theme-color-button-subtle
+DTF · Игры,dark,button-subtle,default,"rgb(53, 48, 66)",none,"rgb(196, 255, 56)","rgb(196, 255, 56)",0px,,1,--theme-color-button-subtle
+DTF · Игры,dark,button-subtle,hover,"rgb(68, 60, 86)",none,"rgb(196, 255, 56)","rgb(196, 255, 56)",0px,,1,--theme-color-button-subtle
+DTF · Игры,dark,button-subtle,pressed,"rgb(80, 70, 100)",none,"rgb(196, 255, 56)","rgb(196, 255, 56)",0px,,1,--theme-color-button-subtle
+DTF · Игры,dark,button-subtle,disabled,"rgb(53, 48, 66)",none,"rgb(196, 255, 56)","rgb(196, 255, 56)",0px,,0.5,--theme-color-button-subtle
 DTF · Игры,dark,button-outline,default,"rgba(0, 0, 0, 0)",none,"rgb(233, 241, 248)","rgb(60, 56, 72)",1px,,1,--theme-color-button-outline
-DTF · Игры,dark,button-outline,hover,color(srgb 0.242008 0.253898 0.220574),none,"rgb(233, 241, 248)","rgb(60, 56, 72)",1px,,1,--theme-color-button-outline
-DTF · Игры,dark,button-outline,pressed,color(srgb 0.265945 0.287812 0.22053),none,"rgb(233, 241, 248)","rgb(60, 56, 72)",1px,,1,--theme-color-button-outline
+DTF · Игры,dark,button-outline,hover,"rgb(68, 60, 86)",none,"rgb(233, 241, 248)","rgb(60, 56, 72)",1px,,1,--theme-color-button-outline
+DTF · Игры,dark,button-outline,pressed,"rgb(80, 70, 100)",none,"rgb(233, 241, 248)","rgb(60, 56, 72)",1px,,1,--theme-color-button-outline
 DTF · Игры,dark,button-outline,disabled,"rgba(0, 0, 0, 0)",none,"rgb(233, 241, 248)","rgb(60, 56, 72)",1px,,0.5,--theme-color-button-outline
 DTF · Игры,dark,button-negative,default,"rgb(214, 51, 62)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-negative | --theme-color-on-negative
 DTF · Игры,dark,button-negative,hover,"rgb(198, 51, 61)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-negative-strong | --theme-color-on-negative
@@ -680,7 +680,7 @@ DTF · Игры,dark,reaction,unselected-hover,"rgb(73, 67, 93)",none,color(srgb
 DTF · Игры,dark,reaction,selected-default,"rgb(196, 255, 56)",none,"rgb(0, 0, 0)","rgb(0, 0, 0)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
 DTF · Игры,dark,reaction,selected-hover,color(srgb 0.807961 1 0.352275),none,"rgb(0, 0, 0)","rgb(0, 0, 0)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
 DTF · Игры,dark,field,default,"rgb(58, 54, 70)",none,"rgb(233, 241, 248)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-DTF · Игры,dark,field,hover,"rgb(66, 63, 78)",none,"rgb(233, 241, 248)",color(srgb 0.337757 0.389553 0.220398),1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+DTF · Игры,dark,field,hover,"rgb(66, 63, 78)",none,"rgb(233, 241, 248)","rgb(133, 117, 152)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 DTF · Игры,dark,field,focus,"rgb(66, 63, 78)",none,"rgb(233, 241, 248)","rgb(196, 255, 56)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 DTF · Игры,dark,field,disabled,"rgb(49, 45, 62)",none,"rgb(187, 181, 204)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 DTF · Игры,dark,field,invalid,"rgb(66, 63, 78)",none,"rgb(233, 241, 248)","rgb(214, 51, 62)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
@@ -695,8 +695,8 @@ DTF · Игры,dark,radio,selected-focus,color(srgb 0.791765 1 0.297647),none,"
 DTF · Игры,dark,radio,selected-disabled,"rgb(58, 54, 70)",none,"rgb(233, 241, 248)","rgb(48, 43, 63)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · Игры,dark,radio,selected-invalid,"rgb(255, 236, 237)",none,"rgb(233, 241, 248)","rgb(214, 51, 62)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · Игры,dark,checkbox,unselected-default,"rgb(117, 115, 126)",none,"rgb(233, 241, 248)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · Игры,dark,checkbox,unselected-hover,"rgb(66, 63, 78)",none,"rgb(233, 241, 248)",color(srgb 0.337757 0.389553 0.220398),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · Игры,dark,checkbox,unselected-focus,"rgb(66, 63, 78)",none,"rgb(233, 241, 248)",color(srgb 0.337757 0.389553 0.220398),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · Игры,dark,checkbox,unselected-hover,"rgb(66, 63, 78)",none,"rgb(233, 241, 248)","rgb(133, 117, 152)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · Игры,dark,checkbox,unselected-focus,"rgb(66, 63, 78)",none,"rgb(233, 241, 248)","rgb(133, 117, 152)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · Игры,dark,checkbox,unselected-disabled,"rgb(58, 54, 70)",none,"rgb(233, 241, 248)","rgb(48, 43, 63)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · Игры,dark,checkbox,unselected-invalid,"rgb(255, 236, 237)",none,"rgb(233, 241, 248)","rgb(214, 51, 62)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · Игры,dark,checkbox,selected-default,"rgb(196, 255, 56)",none,"rgb(233, 241, 248)","rgb(196, 255, 56)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
@@ -711,158 +711,158 @@ DTF · Игры,dark,skeleton-circle,pulse-low,"rgb(60, 56, 72)",none,"rgb(233, 
 DTF · Игры,dark,skeleton-user-list,default,"rgba(255, 255, 255, 0.06)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-media-background
 DTF · Игры,dark,popover,default,"rgb(40, 36, 52)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-popover-background | --theme-color-text-primary
 DTF · Игры,dark,menu,unselected-default,"rgba(0, 0, 0, 0)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · Игры,dark,menu,unselected-hover,"rgb(52, 54, 52)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · Игры,dark,menu,unselected-focus,"rgb(52, 54, 52)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · Игры,dark,menu,selected-default,"rgb(52, 54, 52)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · Игры,dark,menu,selected-hover,"rgb(68, 70, 68)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · Игры,dark,menu,selected-focus,"rgb(68, 70, 68)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · Игры,dark,menu,unselected-hover,"rgb(59, 53, 77)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · Игры,dark,menu,unselected-focus,"rgb(59, 53, 77)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · Игры,dark,menu,selected-default,"rgb(59, 53, 77)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · Игры,dark,menu,selected-hover,"rgb(68, 60, 86)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · Игры,dark,menu,selected-focus,"rgb(68, 60, 86)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
 DTF · Игры,dark,page,default,"rgb(25, 20, 39)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-background
 DTF · Игры,dark,island,default,color(srgb 0.170196 0.152157 0.220706),none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-background-content
 DTF · Игры,dark,header-secondary,default,"rgb(82, 70, 118)",none,"rgb(233, 241, 248)","rgb(233, 241, 248)",0px,,1,--theme-color-button-secondary | --theme-color-text-primary
 DTF · GTA,light,button-primary,default,"rgb(162, 11, 121)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent
-DTF · GTA,light,button-primary,hover,color(srgb 0.584471 0.0396863 0.436549),none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent
-DTF · GTA,light,button-primary,pressed,color(srgb 0.546353 0.037098 0.408078),none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent
+DTF · GTA,light,button-primary,hover,"rgb(136, 5, 103)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent
+DTF · GTA,light,button-primary,pressed,"rgb(120, 2, 86)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent
 DTF · GTA,light,button-primary,disabled,"rgb(162, 11, 121)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,0.5,--theme-color-accent
-DTF · GTA,light,button-secondary,default,color(srgb 0.978118 0.942588 0.968471),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-secondary
-DTF · GTA,light,button-secondary,hover,color(srgb 0.978118 0.942588 0.968471),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-secondary
-DTF · GTA,light,button-secondary,pressed,color(srgb 0.978118 0.942588 0.968471),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-secondary
-DTF · GTA,light,button-secondary,disabled,color(srgb 0.978118 0.942588 0.968471),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,0.5,--theme-color-button-secondary
-DTF · GTA,light,button-minimal,default,color(srgb 0.970824 0.923451 0.957961),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-minimal
-DTF · GTA,light,button-minimal,hover,color(srgb 0.956235 0.885176 0.936941),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-minimal
-DTF · GTA,light,button-minimal,pressed,color(srgb 0.941647 0.846902 0.915922),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-minimal
-DTF · GTA,light,button-minimal,disabled,color(srgb 0.970824 0.923451 0.957961),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,0.5,--theme-color-button-minimal
+DTF · GTA,light,button-secondary,default,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-secondary
+DTF · GTA,light,button-secondary,hover,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-secondary
+DTF · GTA,light,button-secondary,pressed,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-secondary
+DTF · GTA,light,button-secondary,disabled,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,0.5,--theme-color-button-secondary
+DTF · GTA,light,button-minimal,default,"rgb(250, 237, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-minimal
+DTF · GTA,light,button-minimal,hover,"rgb(246, 220, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-minimal
+DTF · GTA,light,button-minimal,pressed,"rgb(242, 206, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-minimal
+DTF · GTA,light,button-minimal,disabled,"rgb(250, 237, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,0.5,--theme-color-button-minimal
 DTF · GTA,light,button-transparent,default,"rgba(0, 0, 0, 0)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-transparent
-DTF · GTA,light,button-transparent,hover,color(srgb 0.635294 0.0431373 0.47451 / 0.07),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-transparent
-DTF · GTA,light,button-transparent,pressed,color(srgb 0.635294 0.0431373 0.47451 / 0.11),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-transparent
+DTF · GTA,light,button-transparent,hover,"rgba(0, 0, 0, 0.04)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-transparent
+DTF · GTA,light,button-transparent,pressed,"rgba(0, 0, 0, 0.06)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-transparent
 DTF · GTA,light,button-transparent,disabled,"rgba(0, 0, 0, 0)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,0.5,--theme-color-button-transparent
-DTF · GTA,light,button-subtle,default,color(srgb 0.981765 0.952157 0.973725),none,"rgb(162, 11, 121)","rgb(162, 11, 121)",0px,,1,--theme-color-button-subtle
-DTF · GTA,light,button-subtle,hover,color(srgb 0.956235 0.885176 0.936941),none,"rgb(162, 11, 121)","rgb(162, 11, 121)",0px,,1,--theme-color-button-subtle
-DTF · GTA,light,button-subtle,pressed,color(srgb 0.941647 0.846902 0.915922),none,"rgb(162, 11, 121)","rgb(162, 11, 121)",0px,,1,--theme-color-button-subtle
-DTF · GTA,light,button-subtle,disabled,color(srgb 0.981765 0.952157 0.973725),none,"rgb(162, 11, 121)","rgb(162, 11, 121)",0px,,0.5,--theme-color-button-subtle
-DTF · GTA,light,button-outline,default,"rgba(0, 0, 0, 0)",none,"rgb(48, 21, 60)","rgb(238, 226, 234)",1px,,1,--theme-color-button-outline
-DTF · GTA,light,button-outline,hover,color(srgb 0.956235 0.885176 0.936941),none,"rgb(48, 21, 60)","rgb(238, 226, 234)",1px,,1,--theme-color-button-outline
-DTF · GTA,light,button-outline,pressed,color(srgb 0.941647 0.846902 0.915922),none,"rgb(48, 21, 60)","rgb(238, 226, 234)",1px,,1,--theme-color-button-outline
-DTF · GTA,light,button-outline,disabled,"rgba(0, 0, 0, 0)",none,"rgb(48, 21, 60)","rgb(238, 226, 234)",1px,,0.5,--theme-color-button-outline
+DTF · GTA,light,button-subtle,default,"rgb(255, 255, 255)",none,"rgb(162, 11, 121)","rgb(162, 11, 121)",0px,,1,--theme-color-button-subtle
+DTF · GTA,light,button-subtle,hover,"rgb(250, 250, 250)",none,"rgb(162, 11, 121)","rgb(162, 11, 121)",0px,,1,--theme-color-button-subtle
+DTF · GTA,light,button-subtle,pressed,"rgb(237, 237, 237)",none,"rgb(162, 11, 121)","rgb(162, 11, 121)",0px,,1,--theme-color-button-subtle
+DTF · GTA,light,button-subtle,disabled,"rgb(255, 255, 255)",none,"rgb(162, 11, 121)","rgb(162, 11, 121)",0px,,0.5,--theme-color-button-subtle
+DTF · GTA,light,button-outline,default,"rgba(0, 0, 0, 0)",none,"rgb(48, 21, 60)","rgb(236, 210, 241)",1px,,1,--theme-color-button-outline
+DTF · GTA,light,button-outline,hover,"rgb(250, 250, 250)",none,"rgb(48, 21, 60)","rgb(236, 210, 241)",1px,,1,--theme-color-button-outline
+DTF · GTA,light,button-outline,pressed,"rgb(237, 237, 237)",none,"rgb(48, 21, 60)","rgb(236, 210, 241)",1px,,1,--theme-color-button-outline
+DTF · GTA,light,button-outline,disabled,"rgba(0, 0, 0, 0)",none,"rgb(48, 21, 60)","rgb(236, 210, 241)",1px,,0.5,--theme-color-button-outline
 DTF · GTA,light,button-negative,default,"rgb(240, 48, 61)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-negative | --theme-color-on-negative
 DTF · GTA,light,button-negative,hover,"rgb(224, 45, 57)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-negative-strong | --theme-color-on-negative
 DTF · GTA,light,button-negative,pressed,"rgb(209, 42, 53)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-negative-strongest | --theme-color-on-negative
 DTF · GTA,light,button-negative,disabled,"rgb(240, 48, 61)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,0.5,--theme-color-negative | --theme-color-on-negative
-DTF · GTA,light,reaction,unselected-default,color(srgb 0.970824 0.923451 0.957961),none,color(srgb 0.350588 0.265882 0.388235),color(srgb 0.350588 0.265882 0.388235),0px,,1,--theme-color-button-minimal | --theme-color-button-minimal-hover | --theme-color-text-secondary
-DTF · GTA,light,reaction,unselected-hover,color(srgb 0.960612 0.896659 0.943247),none,color(srgb 0.350588 0.265882 0.388235),color(srgb 0.350588 0.265882 0.388235),0px,,1,--theme-color-button-minimal | --theme-color-button-minimal-hover | --theme-color-text-secondary
+DTF · GTA,light,reaction,unselected-default,"rgb(250, 237, 255)",none,"rgb(96, 71, 107)","rgb(96, 71, 107)",0px,,1,--theme-color-button-minimal | --theme-color-button-minimal-hover | --theme-color-text-secondary
+DTF · GTA,light,reaction,unselected-hover,color(srgb 0.969412 0.882745 1),none,"rgb(96, 71, 107)","rgb(96, 71, 107)",0px,,1,--theme-color-button-minimal | --theme-color-button-minimal-hover | --theme-color-text-secondary
 DTF · GTA,light,reaction,selected-default,"rgb(162, 11, 121)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
-DTF · GTA,light,reaction,selected-hover,color(srgb 0.546353 0.037098 0.408078),none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
-DTF · GTA,light,field,default,"rgb(248, 244, 247)",none,"rgb(48, 21, 60)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-DTF · GTA,light,field,hover,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)",color(srgb 0.897882 0.732078 0.852863),1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+DTF · GTA,light,reaction,selected-hover,"rgb(120, 2, 86)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
+DTF · GTA,light,field,default,"rgb(255, 250, 253)",none,"rgb(48, 21, 60)","rgb(240, 219, 234)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+DTF · GTA,light,field,hover,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(236, 197, 255)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 DTF · GTA,light,field,focus,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(162, 11, 121)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-DTF · GTA,light,field,disabled,"rgb(248, 244, 247)",none,"rgb(207, 175, 197)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+DTF · GTA,light,field,disabled,"rgb(245, 245, 245)",none,"rgb(184, 184, 184)","rgb(240, 219, 234)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 DTF · GTA,light,field,invalid,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(240, 48, 61)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-DTF · GTA,light,radio,unselected-default,"rgb(148, 144, 146)",none,"rgb(48, 21, 60)","rgba(0, 0, 0, 0)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,radio,unselected-hover,"rgb(148, 144, 146)",none,"rgb(48, 21, 60)","rgba(0, 0, 0, 0)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,radio,unselected-focus,"rgb(148, 144, 146)",none,"rgb(48, 21, 60)","rgba(0, 0, 0, 0)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,radio,unselected-disabled,"rgb(248, 244, 247)",none,"rgb(48, 21, 60)","rgb(231, 215, 226)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,radio,unselected-default,"rgb(253, 244, 255)",none,"rgb(48, 21, 60)","rgb(240, 219, 234)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,radio,unselected-hover,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(236, 197, 255)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,radio,unselected-focus,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(236, 197, 255)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,radio,unselected-disabled,"rgb(255, 250, 253)",none,"rgb(48, 21, 60)","rgb(219, 219, 219)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · GTA,light,radio,unselected-invalid,"rgb(255, 236, 237)",none,"rgb(48, 21, 60)","rgb(240, 48, 61)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,radio,selected-default,"rgb(162, 11, 121)",none,"rgb(48, 21, 60)","rgba(0, 0, 0, 0)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,radio,selected-hover,color(srgb 0.584471 0.0396863 0.436549),none,"rgb(48, 21, 60)","rgba(0, 0, 0, 0)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,radio,selected-focus,color(srgb 0.584471 0.0396863 0.436549),none,"rgb(48, 21, 60)","rgba(0, 0, 0, 0)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,radio,selected-disabled,"rgb(248, 244, 247)",none,"rgb(48, 21, 60)","rgb(231, 215, 226)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,radio,selected-default,"rgb(162, 11, 121)",none,"rgb(48, 21, 60)","rgb(162, 11, 121)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,radio,selected-hover,"rgb(136, 5, 103)",none,"rgb(48, 21, 60)","rgb(136, 5, 103)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,radio,selected-focus,"rgb(136, 5, 103)",none,"rgb(48, 21, 60)","rgb(136, 5, 103)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,radio,selected-disabled,"rgb(255, 250, 253)",none,"rgb(48, 21, 60)","rgb(219, 219, 219)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · GTA,light,radio,selected-invalid,"rgb(255, 236, 237)",none,"rgb(48, 21, 60)","rgb(240, 48, 61)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,checkbox,unselected-default,"rgb(246, 240, 244)",none,"rgb(48, 21, 60)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,checkbox,unselected-hover,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)",color(srgb 0.897882 0.732078 0.852863),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,checkbox,unselected-focus,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)",color(srgb 0.897882 0.732078 0.852863),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,checkbox,unselected-disabled,"rgb(248, 244, 247)",none,"rgb(48, 21, 60)","rgb(231, 215, 226)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,checkbox,unselected-default,"rgb(253, 244, 255)",none,"rgb(48, 21, 60)","rgb(240, 219, 234)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,checkbox,unselected-hover,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(236, 197, 255)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,checkbox,unselected-focus,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(236, 197, 255)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,checkbox,unselected-disabled,"rgb(255, 250, 253)",none,"rgb(48, 21, 60)","rgb(219, 219, 219)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · GTA,light,checkbox,unselected-invalid,"rgb(255, 236, 237)",none,"rgb(48, 21, 60)","rgb(240, 48, 61)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · GTA,light,checkbox,selected-default,"rgb(162, 11, 121)",none,"rgb(48, 21, 60)","rgb(162, 11, 121)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,checkbox,selected-hover,color(srgb 0.584471 0.0396863 0.436549),none,"rgb(48, 21, 60)",color(srgb 0.584471 0.0396863 0.436549),1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,checkbox,selected-focus,color(srgb 0.584471 0.0396863 0.436549),none,"rgb(48, 21, 60)",color(srgb 0.584471 0.0396863 0.436549),1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,checkbox,selected-disabled,"rgb(248, 244, 247)",none,"rgb(48, 21, 60)","rgb(231, 215, 226)",1px,"rgb(207, 175, 197)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,checkbox,selected-hover,"rgb(136, 5, 103)",none,"rgb(48, 21, 60)","rgb(136, 5, 103)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,checkbox,selected-focus,"rgb(136, 5, 103)",none,"rgb(48, 21, 60)","rgb(136, 5, 103)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,light,checkbox,selected-disabled,"rgb(255, 250, 253)",none,"rgb(48, 21, 60)","rgb(219, 219, 219)",1px,"rgb(184, 184, 184)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · GTA,light,checkbox,selected-invalid,"rgb(255, 236, 237)",none,"rgb(48, 21, 60)","rgb(240, 48, 61)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,light,skeleton-bar,default,"rgb(238, 226, 234)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-border
-DTF · GTA,light,skeleton-bar,pulse-low,"rgb(238, 226, 234)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,0.5,--theme-color-border
-DTF · GTA,light,skeleton-circle,default,"rgb(238, 226, 234)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-border
-DTF · GTA,light,skeleton-circle,pulse-low,"rgb(238, 226, 234)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,0.5,--theme-color-border
+DTF · GTA,light,skeleton-bar,default,"rgb(236, 210, 241)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-border
+DTF · GTA,light,skeleton-bar,pulse-low,"rgb(236, 210, 241)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,0.5,--theme-color-border
+DTF · GTA,light,skeleton-circle,default,"rgb(236, 210, 241)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-border
+DTF · GTA,light,skeleton-circle,pulse-low,"rgb(236, 210, 241)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,0.5,--theme-color-border
 DTF · GTA,light,skeleton-user-list,default,"rgba(0, 0, 0, 0.08)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-media-background
 DTF · GTA,light,popover,default,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-popover-background | --theme-color-text-primary
 DTF · GTA,light,menu,unselected-default,"rgba(0, 0, 0, 0)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,light,menu,unselected-hover,"rgb(248, 230, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,light,menu,unselected-focus,"rgb(248, 230, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,light,menu,selected-default,"rgb(248, 230, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,"rgb(48, 176, 61)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,light,menu,selected-hover,color(srgb 0.933647 0.865882 0.96),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,"rgb(48, 176, 61)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,light,menu,selected-focus,color(srgb 0.933647 0.865882 0.96),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,"rgb(48, 176, 61)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,light,menu,unselected-hover,"rgb(251, 240, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,light,menu,unselected-focus,"rgb(251, 240, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,light,menu,selected-default,"rgb(251, 240, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,"rgb(48, 176, 61)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,light,menu,selected-hover,"rgb(248, 222, 252)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,"rgb(48, 176, 61)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,light,menu,selected-focus,"rgb(248, 222, 252)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,"rgb(48, 176, 61)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
 DTF · GTA,light,page,default,"rgb(248, 230, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-background
 DTF · GTA,light,island,default,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-background-content
-DTF · GTA,light,header-secondary,default,color(srgb 0.978118 0.942588 0.968471),none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-secondary | --theme-color-text-primary
-DTF · GTA,dark,button-primary,default,"rgb(92, 244, 234)",none,"rgb(0, 0, 0)","rgb(0, 0, 0)",0px,,1,--theme-color-accent
-DTF · GTA,dark,button-primary,hover,color(srgb 0.424706 0.961176 0.925882),none,"rgb(0, 0, 0)","rgb(0, 0, 0)",0px,,1,--theme-color-accent
-DTF · GTA,dark,button-primary,pressed,color(srgb 0.469451 0.964196 0.931647),none,"rgb(0, 0, 0)","rgb(0, 0, 0)",0px,,1,--theme-color-accent
-DTF · GTA,dark,button-primary,disabled,"rgb(92, 244, 234)",none,"rgb(0, 0, 0)","rgb(0, 0, 0)",0px,,0.5,--theme-color-accent
-DTF · GTA,dark,button-secondary,default,color(srgb 0.17824 0.1767 0.276088),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-secondary
-DTF · GTA,dark,button-secondary,hover,color(srgb 0.17824 0.1767 0.276088),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-secondary
-DTF · GTA,dark,button-secondary,pressed,color(srgb 0.17824 0.1767 0.276088),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-secondary
-DTF · GTA,dark,button-secondary,disabled,color(srgb 0.17824 0.1767 0.276088),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,0.5,--theme-color-button-secondary
-DTF · GTA,dark,button-minimal,default,color(srgb 0.182124 0.193299 0.289738),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-minimal
-DTF · GTA,dark,button-minimal,hover,color(srgb 0.189892 0.226497 0.317038),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-minimal
-DTF · GTA,dark,button-minimal,pressed,color(srgb 0.19766 0.259696 0.344339),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-minimal
-DTF · GTA,dark,button-minimal,disabled,color(srgb 0.182124 0.193299 0.289738),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,0.5,--theme-color-button-minimal
+DTF · GTA,light,header-secondary,default,"rgb(255, 255, 255)",none,"rgb(48, 21, 60)","rgb(48, 21, 60)",0px,,1,--theme-color-button-secondary | --theme-color-text-primary
+DTF · GTA,dark,button-primary,default,"rgb(8, 197, 221)",none,"rgb(28, 20, 43)","rgb(28, 20, 43)",0px,,1,--theme-color-accent
+DTF · GTA,dark,button-primary,hover,"rgb(26, 228, 255)",none,"rgb(28, 20, 43)","rgb(28, 20, 43)",0px,,1,--theme-color-accent
+DTF · GTA,dark,button-primary,pressed,"rgb(180, 255, 249)",none,"rgb(28, 20, 43)","rgb(28, 20, 43)",0px,,1,--theme-color-accent
+DTF · GTA,dark,button-primary,disabled,"rgb(8, 197, 221)",none,"rgb(28, 20, 43)","rgb(28, 20, 43)",0px,,0.5,--theme-color-accent
+DTF · GTA,dark,button-secondary,default,"rgb(95, 83, 157)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-secondary
+DTF · GTA,dark,button-secondary,hover,"rgb(95, 83, 157)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-secondary
+DTF · GTA,dark,button-secondary,pressed,"rgb(95, 83, 157)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-secondary
+DTF · GTA,dark,button-secondary,disabled,"rgb(95, 83, 157)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,0.5,--theme-color-button-secondary
+DTF · GTA,dark,button-minimal,default,"rgb(56, 37, 80)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-minimal
+DTF · GTA,dark,button-minimal,hover,"rgb(74, 50, 103)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-minimal
+DTF · GTA,dark,button-minimal,pressed,"rgb(89, 63, 119)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-minimal
+DTF · GTA,dark,button-minimal,disabled,"rgb(56, 37, 80)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,0.5,--theme-color-button-minimal
 DTF · GTA,dark,button-transparent,default,"rgba(0, 0, 0, 0)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-transparent
-DTF · GTA,dark,button-transparent,hover,color(srgb 0.360784 0.956863 0.917647 / 0.07),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-transparent
-DTF · GTA,dark,button-transparent,pressed,color(srgb 0.360784 0.956863 0.917647 / 0.11),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-transparent
+DTF · GTA,dark,button-transparent,hover,"rgba(0, 0, 0, 0.04)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-transparent
+DTF · GTA,dark,button-transparent,pressed,"rgba(0, 0, 0, 0.06)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-transparent
 DTF · GTA,dark,button-transparent,disabled,"rgba(0, 0, 0, 0)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,0.5,--theme-color-button-transparent
-DTF · GTA,dark,button-subtle,default,color(srgb 0.176298 0.1684 0.269263),none,"rgb(92, 244, 234)","rgb(92, 244, 234)",0px,,1,--theme-color-button-subtle
-DTF · GTA,dark,button-subtle,hover,color(srgb 0.189892 0.226497 0.317038),none,"rgb(92, 244, 234)","rgb(92, 244, 234)",0px,,1,--theme-color-button-subtle
-DTF · GTA,dark,button-subtle,pressed,color(srgb 0.19766 0.259696 0.344339),none,"rgb(92, 244, 234)","rgb(92, 244, 234)",0px,,1,--theme-color-button-subtle
-DTF · GTA,dark,button-subtle,disabled,color(srgb 0.176298 0.1684 0.269263),none,"rgb(92, 244, 234)","rgb(92, 244, 234)",0px,,0.5,--theme-color-button-subtle
-DTF · GTA,dark,button-outline,default,"rgba(0, 0, 0, 0)",none,"rgb(252, 238, 255)","rgb(59, 50, 76)",1px,,1,--theme-color-button-outline
-DTF · GTA,dark,button-outline,hover,color(srgb 0.189892 0.226497 0.317038),none,"rgb(252, 238, 255)","rgb(59, 50, 76)",1px,,1,--theme-color-button-outline
-DTF · GTA,dark,button-outline,pressed,color(srgb 0.19766 0.259696 0.344339),none,"rgb(252, 238, 255)","rgb(59, 50, 76)",1px,,1,--theme-color-button-outline
-DTF · GTA,dark,button-outline,disabled,"rgba(0, 0, 0, 0)",none,"rgb(252, 238, 255)","rgb(59, 50, 76)",1px,,0.5,--theme-color-button-outline
+DTF · GTA,dark,button-subtle,default,"rgb(35, 21, 53)",none,"rgb(8, 197, 221)","rgb(8, 197, 221)",0px,,1,--theme-color-button-subtle
+DTF · GTA,dark,button-subtle,hover,"rgb(47, 29, 69)",none,"rgb(8, 197, 221)","rgb(8, 197, 221)",0px,,1,--theme-color-button-subtle
+DTF · GTA,dark,button-subtle,pressed,"rgb(57, 36, 83)",none,"rgb(8, 197, 221)","rgb(8, 197, 221)",0px,,1,--theme-color-button-subtle
+DTF · GTA,dark,button-subtle,disabled,"rgb(35, 21, 53)",none,"rgb(8, 197, 221)","rgb(8, 197, 221)",0px,,0.5,--theme-color-button-subtle
+DTF · GTA,dark,button-outline,default,"rgba(0, 0, 0, 0)",none,"rgb(252, 238, 255)","rgb(65, 48, 86)",1px,,1,--theme-color-button-outline
+DTF · GTA,dark,button-outline,hover,"rgb(47, 29, 69)",none,"rgb(252, 238, 255)","rgb(65, 48, 86)",1px,,1,--theme-color-button-outline
+DTF · GTA,dark,button-outline,pressed,"rgb(57, 36, 83)",none,"rgb(252, 238, 255)","rgb(65, 48, 86)",1px,,1,--theme-color-button-outline
+DTF · GTA,dark,button-outline,disabled,"rgba(0, 0, 0, 0)",none,"rgb(252, 238, 255)","rgb(65, 48, 86)",1px,,0.5,--theme-color-button-outline
 DTF · GTA,dark,button-negative,default,"rgb(214, 51, 62)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-negative | --theme-color-on-negative
 DTF · GTA,dark,button-negative,hover,"rgb(198, 51, 61)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-negative-strong | --theme-color-on-negative
 DTF · GTA,dark,button-negative,pressed,"rgb(181, 51, 60)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-negative-strongest | --theme-color-on-negative
 DTF · GTA,dark,button-negative,disabled,"rgb(214, 51, 62)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,0.5,--theme-color-negative | --theme-color-on-negative
-DTF · GTA,dark,reaction,unselected-default,color(srgb 0.182124 0.193299 0.289738),none,color(srgb 0.823906 0.772047 0.847027),color(srgb 0.823906 0.772047 0.847027),0px,,1,--theme-color-button-minimal | --theme-color-button-minimal-hover | --theme-color-text-secondary
-DTF · GTA,dark,reaction,unselected-hover,color(srgb 0.189892 0.226497 0.317038),none,color(srgb 0.823906 0.772047 0.847027),color(srgb 0.823906 0.772047 0.847027),0px,,1,--theme-color-button-minimal | --theme-color-button-minimal-hover | --theme-color-text-secondary
-DTF · GTA,dark,reaction,selected-default,"rgb(92, 244, 234)",none,"rgb(0, 0, 0)","rgb(0, 0, 0)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
-DTF · GTA,dark,reaction,selected-hover,color(srgb 0.469451 0.964196 0.931647),none,"rgb(0, 0, 0)","rgb(0, 0, 0)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
-DTF · GTA,dark,field,default,"rgb(57, 48, 74)",none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-DTF · GTA,dark,field,hover,"rgb(65, 57, 81)",none,"rgb(252, 238, 255)",color(srgb 0.220963 0.359291 0.42624),1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-DTF · GTA,dark,field,focus,"rgb(65, 57, 81)",none,"rgb(252, 238, 255)","rgb(92, 244, 234)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-DTF · GTA,dark,field,disabled,"rgb(48, 39, 66)",none,"rgb(180, 183, 208)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-DTF · GTA,dark,field,invalid,"rgb(65, 57, 81)",none,"rgb(252, 238, 255)","rgb(214, 51, 62)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-DTF · GTA,dark,radio,unselected-default,"rgb(117, 110, 128)",none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,radio,unselected-hover,"rgb(117, 110, 128)",none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,radio,unselected-focus,"rgb(117, 110, 128)",none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,radio,unselected-disabled,"rgb(57, 48, 74)",none,"rgb(252, 238, 255)","rgb(42, 44, 67)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,reaction,unselected-default,"rgb(56, 37, 80)",none,"rgb(167, 132, 174)","rgb(167, 132, 174)",0px,,1,--theme-color-button-minimal | --theme-color-button-minimal-hover | --theme-color-text-secondary
+DTF · GTA,dark,reaction,unselected-hover,"rgb(74, 50, 103)",none,"rgb(167, 132, 174)","rgb(167, 132, 174)",0px,,1,--theme-color-button-minimal | --theme-color-button-minimal-hover | --theme-color-text-secondary
+DTF · GTA,dark,reaction,selected-default,"rgb(8, 197, 221)",none,"rgb(28, 20, 43)","rgb(28, 20, 43)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
+DTF · GTA,dark,reaction,selected-hover,"rgb(180, 255, 249)",none,"rgb(28, 20, 43)","rgb(28, 20, 43)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
+DTF · GTA,dark,field,default,"rgb(24, 15, 36)",none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+DTF · GTA,dark,field,hover,"rgb(54, 35, 77)",none,"rgb(252, 238, 255)","rgb(54, 82, 98)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+DTF · GTA,dark,field,focus,"rgb(54, 35, 77)",none,"rgb(252, 238, 255)","rgb(8, 197, 221)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+DTF · GTA,dark,field,disabled,"rgb(51, 51, 51)",none,"rgb(184, 184, 184)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+DTF · GTA,dark,field,invalid,"rgb(54, 35, 77)",none,"rgb(252, 238, 255)","rgb(214, 51, 62)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+DTF · GTA,dark,radio,unselected-default,"rgb(60, 31, 101)",none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,radio,unselected-hover,"rgb(54, 35, 77)",none,"rgb(252, 238, 255)","rgb(54, 82, 98)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,radio,unselected-focus,"rgb(54, 35, 77)",none,"rgb(252, 238, 255)","rgb(54, 82, 98)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,radio,unselected-disabled,"rgb(24, 15, 36)",none,"rgb(252, 238, 255)","rgb(46, 46, 46)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · GTA,dark,radio,unselected-invalid,"rgb(255, 236, 237)",none,"rgb(252, 238, 255)","rgb(214, 51, 62)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,radio,selected-default,"rgb(92, 244, 234)",none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,radio,selected-hover,color(srgb 0.424706 0.961176 0.925882),none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,radio,selected-focus,color(srgb 0.424706 0.961176 0.925882),none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,radio,selected-disabled,"rgb(57, 48, 74)",none,"rgb(252, 238, 255)","rgb(42, 44, 67)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,radio,selected-default,"rgb(8, 197, 221)",none,"rgb(252, 238, 255)","rgb(8, 197, 221)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,radio,selected-hover,"rgb(26, 228, 255)",none,"rgb(252, 238, 255)","rgb(26, 228, 255)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,radio,selected-focus,"rgb(26, 228, 255)",none,"rgb(252, 238, 255)","rgb(26, 228, 255)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,radio,selected-disabled,"rgb(24, 15, 36)",none,"rgb(252, 238, 255)","rgb(46, 46, 46)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · GTA,dark,radio,selected-invalid,"rgb(255, 236, 237)",none,"rgb(252, 238, 255)","rgb(214, 51, 62)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,checkbox,unselected-default,"rgb(117, 110, 128)",none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,checkbox,unselected-hover,"rgb(65, 57, 81)",none,"rgb(252, 238, 255)",color(srgb 0.220963 0.359291 0.42624),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,checkbox,unselected-focus,"rgb(65, 57, 81)",none,"rgb(252, 238, 255)",color(srgb 0.220963 0.359291 0.42624),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,checkbox,unselected-disabled,"rgb(57, 48, 74)",none,"rgb(252, 238, 255)","rgb(42, 44, 67)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,checkbox,unselected-default,"rgb(60, 31, 101)",none,"rgb(252, 238, 255)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,checkbox,unselected-hover,"rgb(54, 35, 77)",none,"rgb(252, 238, 255)","rgb(54, 82, 98)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,checkbox,unselected-focus,"rgb(54, 35, 77)",none,"rgb(252, 238, 255)","rgb(54, 82, 98)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,checkbox,unselected-disabled,"rgb(24, 15, 36)",none,"rgb(252, 238, 255)","rgb(46, 46, 46)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · GTA,dark,checkbox,unselected-invalid,"rgb(255, 236, 237)",none,"rgb(252, 238, 255)","rgb(214, 51, 62)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,checkbox,selected-default,"rgb(92, 244, 234)",none,"rgb(252, 238, 255)","rgb(92, 244, 234)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,checkbox,selected-hover,color(srgb 0.424706 0.961176 0.925882),none,"rgb(252, 238, 255)",color(srgb 0.424706 0.961176 0.925882),1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,checkbox,selected-focus,color(srgb 0.424706 0.961176 0.925882),none,"rgb(252, 238, 255)",color(srgb 0.424706 0.961176 0.925882),1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,checkbox,selected-disabled,"rgb(57, 48, 74)",none,"rgb(252, 238, 255)","rgb(42, 44, 67)",1px,"rgb(180, 183, 208)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,checkbox,selected-default,"rgb(8, 197, 221)",none,"rgb(252, 238, 255)","rgb(8, 197, 221)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,checkbox,selected-hover,"rgb(26, 228, 255)",none,"rgb(252, 238, 255)","rgb(26, 228, 255)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,checkbox,selected-focus,"rgb(26, 228, 255)",none,"rgb(252, 238, 255)","rgb(26, 228, 255)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+DTF · GTA,dark,checkbox,selected-disabled,"rgb(24, 15, 36)",none,"rgb(252, 238, 255)","rgb(46, 46, 46)",1px,"rgb(184, 184, 184)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 DTF · GTA,dark,checkbox,selected-invalid,"rgb(255, 236, 237)",none,"rgb(252, 238, 255)","rgb(214, 51, 62)",1px,"rgb(0, 0, 0)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-DTF · GTA,dark,skeleton-bar,default,"rgb(59, 50, 76)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-border
-DTF · GTA,dark,skeleton-bar,pulse-low,"rgb(59, 50, 76)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,0.5,--theme-color-border
-DTF · GTA,dark,skeleton-circle,default,"rgb(59, 50, 76)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-border
-DTF · GTA,dark,skeleton-circle,pulse-low,"rgb(59, 50, 76)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,0.5,--theme-color-border
+DTF · GTA,dark,skeleton-bar,default,"rgb(65, 48, 86)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-border
+DTF · GTA,dark,skeleton-bar,pulse-low,"rgb(65, 48, 86)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,0.5,--theme-color-border
+DTF · GTA,dark,skeleton-circle,default,"rgb(65, 48, 86)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-border
+DTF · GTA,dark,skeleton-circle,pulse-low,"rgb(65, 48, 86)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,0.5,--theme-color-border
 DTF · GTA,dark,skeleton-user-list,default,"rgba(255, 255, 255, 0.06)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-media-background
-DTF · GTA,dark,popover,default,"rgb(39, 29, 55)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-popover-background | --theme-color-text-primary
+DTF · GTA,dark,popover,default,"rgb(35, 21, 53)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-popover-background | --theme-color-text-primary
 DTF · GTA,dark,menu,unselected-default,"rgba(0, 0, 0, 0)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,dark,menu,unselected-hover,"rgb(43, 46, 69)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,dark,menu,unselected-focus,"rgb(43, 46, 69)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,dark,menu,selected-default,"rgb(43, 46, 69)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,dark,menu,selected-hover,"rgb(60, 63, 84)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
-DTF · GTA,dark,menu,selected-focus,"rgb(60, 63, 84)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,dark,menu,unselected-hover,"rgb(44, 27, 67)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,dark,menu,unselected-focus,"rgb(44, 27, 67)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,dark,menu,selected-default,"rgb(44, 27, 67)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,dark,menu,selected-hover,"rgb(44, 28, 64)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
+DTF · GTA,dark,menu,selected-focus,"rgb(44, 28, 64)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,"rgb(51, 160, 62)",1,--theme-color-popover-item-background-selected | --theme-color-popover-item-background-selected-hover | --theme-color-text-primary | --theme-color-positive
 DTF · GTA,dark,page,default,"rgb(24, 13, 43)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-background
-DTF · GTA,dark,island,default,color(srgb 0.166588 0.126902 0.235137),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-background-content
-DTF · GTA,dark,header-secondary,default,color(srgb 0.17824 0.1767 0.276088),none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-secondary | --theme-color-text-primary
+DTF · GTA,dark,island,default,"rgb(35, 21, 53)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-background-content
+DTF · GTA,dark,header-secondary,default,"rgb(95, 83, 157)",none,"rgb(252, 238, 255)","rgb(252, 238, 255)",0px,,1,--theme-color-button-secondary | --theme-color-text-primary
 DTF · DTF,light,button-primary,default,"rgb(11, 93, 215)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent
 DTF · DTF,light,button-primary,hover,color(srgb 0.0396863 0.335529 0.775686),none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent
 DTF · DTF,light,button-primary,pressed,color(srgb 0.037098 0.313647 0.725098),none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent
@@ -2624,7 +2624,7 @@ vc.ru · Легенды,light,reaction,unselected-hover,color(srgb 0.913333 0.91
 vc.ru · Легенды,light,reaction,selected-default,"rgb(205, 68, 0)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
 vc.ru · Легенды,light,reaction,selected-hover,"rgb(189, 61, 0)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
 vc.ru · Легенды,light,field,default,"rgb(245, 245, 245)",none,"rgb(0, 0, 0)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-vc.ru · Легенды,light,field,hover,"rgb(255, 255, 255)",none,"rgb(0, 0, 0)","rgb(179, 209, 255)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+vc.ru · Легенды,light,field,hover,"rgb(255, 255, 255)",none,"rgb(0, 0, 0)","rgba(205, 68, 0, 0.28)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 vc.ru · Легенды,light,field,focus,"rgb(255, 255, 255)",none,"rgb(0, 0, 0)","rgb(205, 68, 0)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 vc.ru · Легенды,light,field,disabled,"rgb(245, 245, 245)",none,"rgb(184, 184, 184)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 vc.ru · Легенды,light,field,invalid,"rgb(255, 255, 255)",none,"rgb(0, 0, 0)","rgb(240, 48, 61)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
@@ -2639,8 +2639,8 @@ vc.ru · Легенды,light,radio,selected-focus,"rgb(198, 65, 0)",none,"rgb(0
 vc.ru · Легенды,light,radio,selected-disabled,"rgb(245, 245, 245)",none,"rgb(0, 0, 0)","rgb(219, 219, 219)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,light,radio,selected-invalid,"rgb(255, 236, 237)",none,"rgb(0, 0, 0)","rgb(240, 48, 61)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,light,checkbox,unselected-default,"rgb(242, 242, 242)",none,"rgb(0, 0, 0)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-vc.ru · Легенды,light,checkbox,unselected-hover,"rgb(255, 255, 255)",none,"rgb(0, 0, 0)","rgb(179, 209, 255)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-vc.ru · Легенды,light,checkbox,unselected-focus,"rgb(255, 255, 255)",none,"rgb(0, 0, 0)","rgb(179, 209, 255)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+vc.ru · Легенды,light,checkbox,unselected-hover,"rgb(255, 255, 255)",none,"rgb(0, 0, 0)",color(srgb 0.945098 0.794667 0.72),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+vc.ru · Легенды,light,checkbox,unselected-focus,"rgb(255, 255, 255)",none,"rgb(0, 0, 0)",color(srgb 0.945098 0.794667 0.72),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,light,checkbox,unselected-disabled,"rgb(245, 245, 245)",none,"rgb(0, 0, 0)","rgb(219, 219, 219)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,light,checkbox,unselected-invalid,"rgb(255, 236, 237)",none,"rgb(0, 0, 0)","rgb(240, 48, 61)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,light,checkbox,selected-default,"rgb(205, 68, 0)",none,"rgb(0, 0, 0)","rgb(205, 68, 0)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
@@ -2696,7 +2696,7 @@ vc.ru · Легенды,dark,reaction,unselected-hover,"rgb(44, 44, 45)",none,"r
 vc.ru · Легенды,dark,reaction,selected-default,"rgb(205, 68, 0)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
 vc.ru · Легенды,dark,reaction,selected-hover,"rgb(205, 68, 0)",none,"rgb(255, 255, 255)","rgb(255, 255, 255)",0px,,1,--theme-color-accent | --theme-color-accent-strongest | --theme-color-on-fill
 vc.ru · Легенды,dark,field,default,"rgb(56, 57, 59)",none,"rgb(201, 204, 207)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
-vc.ru · Легенды,dark,field,hover,"rgb(65, 65, 67)",none,"rgb(201, 204, 207)","rgb(51, 78, 100)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
+vc.ru · Легенды,dark,field,hover,"rgb(65, 65, 67)",none,"rgb(201, 204, 207)","rgba(205, 68, 0, 0.28)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 vc.ru · Легенды,dark,field,focus,"rgb(65, 65, 67)",none,"rgb(201, 204, 207)","rgb(205, 68, 0)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 vc.ru · Легенды,dark,field,disabled,"rgb(47, 48, 50)",none,"rgb(184, 184, 184)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
 vc.ru · Легенды,dark,field,invalid,"rgb(65, 65, 67)",none,"rgb(201, 204, 207)","rgb(214, 51, 62)",1px,,1,--theme-color-field-background | --theme-color-field-border | --theme-color-text-primary
@@ -2711,8 +2711,8 @@ vc.ru · Легенды,dark,radio,selected-focus,"rgb(198, 65, 0)",none,"rgb(20
 vc.ru · Легенды,dark,radio,selected-disabled,"rgb(56, 57, 59)",none,"rgb(201, 204, 207)","rgb(46, 46, 46)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,dark,radio,selected-invalid,"rgb(255, 236, 237)",none,"rgb(201, 204, 207)","rgb(214, 51, 62)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,dark,checkbox,unselected-default,"rgb(28, 28, 28)",none,"rgb(201, 204, 207)","rgba(0, 0, 0, 0.03)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-vc.ru · Легенды,dark,checkbox,unselected-hover,"rgb(65, 65, 67)",none,"rgb(201, 204, 207)","rgb(51, 78, 100)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
-vc.ru · Легенды,dark,checkbox,unselected-focus,"rgb(65, 65, 67)",none,"rgb(201, 204, 207)","rgb(51, 78, 100)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+vc.ru · Легенды,dark,checkbox,unselected-hover,"rgb(65, 65, 67)",none,"rgb(201, 204, 207)",color(srgb 0.340863 0.193255 0.124235),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
+vc.ru · Легенды,dark,checkbox,unselected-focus,"rgb(65, 65, 67)",none,"rgb(201, 204, 207)",color(srgb 0.340863 0.193255 0.124235),1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,dark,checkbox,unselected-disabled,"rgb(56, 57, 59)",none,"rgb(201, 204, 207)","rgb(46, 46, 46)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,dark,checkbox,unselected-invalid,"rgb(255, 236, 237)",none,"rgb(201, 204, 207)","rgb(214, 51, 62)",1px,,1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon
 vc.ru · Легенды,dark,checkbox,selected-default,"rgb(205, 68, 0)",none,"rgb(201, 204, 207)","rgb(205, 68, 0)",1px,"rgb(255, 255, 255)",1,--theme-color-check-background | --theme-color-field-border | --theme-color-accent | --theme-color-field-icon

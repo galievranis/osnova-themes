@@ -2,6 +2,7 @@
 import json
 import re
 import shutil
+import base64
 from html.parser import HTMLParser
 from pathlib import Path
 from showcase_catalog import published_themes, FLOATING_DARK_SHADOW
@@ -76,15 +77,22 @@ for key in ('new-year', 'vc-new-year'):
     }
 standard = json.loads((ROOT / 'public/tokens.json').read_text())
 known = set(standard['light']) | set(standard['dark']) | {'--theme-gradient-brand-header', '--theme-color-header-icon'}
+field_review_excluded = {'gta', 'games', 'dtf', 'classic', 'contrast', 'vc-classic', 'vc-contrast'}
 for key in cards.ids:
     theme = all_themes[key]
     modes = {}
     for mode, source in theme['modes'].items():
         source = dict(source)
+        if theme.get('productionPalette'):
+            snapshot = json.loads((ROOT / 'showcase' / theme['productionPalette']).read_text())[mode]
+            modes[mode] = {**snapshot, '--theme-image-pattern': 'url("data:image/png;base64,' +
+                           base64.b64encode((ROOT / 'public/gta-production-pattern.png').read_bytes()).decode() + '")'}
+            continue
         source.setdefault('--theme-color-header-icon', 'var(--theme-color-text-primary)')
         # Resolve helper colors before dropping showcase-only token names.
         needed = {name: value for name, value in source.items() if name in known and
-                  (not name.startswith('--theme-shadow-') or (mode == 'dark' and name == '--theme-shadow-floating'))}
+                  (not name.startswith('--theme-shadow-') or (mode == 'dark' and name == '--theme-shadow-floating')
+                   or (key not in field_review_excluded and name == '--theme-shadow-field'))}
         literals = literal_palette(needed, {**theme['grays'], **source})
         if key in backgrounds:
             # A background shorthand value carries its original solid fallback.
@@ -111,6 +119,7 @@ for key in cards.ids:
         modes[mode] = literals
     brand = 'vc.ru' if key.startswith('vc-') else 'DTF'
     presets.append({'id': f'showcase-{key}', 'name': f"{brand} · {'Контрастная' if key in ('contrast', 'vc-contrast') else theme['name']}",
+                    **({'productionPalette': theme['productionPalette']} if theme.get('productionPalette') else {}),
                     'base': 'contrast' if key in ('contrast', 'vc-contrast') else 'classic',
                     'revision': 1, **modes})
 

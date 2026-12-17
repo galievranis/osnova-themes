@@ -26,7 +26,7 @@ const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05
  await OsnovaPresets.ensure(storage,origin,x=>x);
  assert.equal(data[key].dark['--theme-color-popover-background'],'#987654');
  let checked=0;
- for(const p of OsnovaPresetPalettes.filter(p=>p.id.startsWith('showcase-'))){
+ for(const p of OsnovaPresetPalettes.filter(p=>p.id.startsWith('showcase-')&&!p.productionPalette)){
   const d=p.dark, bg=d['--theme-color-popover-background'];
   const rgb=[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16));
   if(Math.max(...rgb)-Math.min(...rgb)<=3)continue;

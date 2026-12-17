@@ -25,7 +25,52 @@ globalThis.OsnovaPresets = {
         }
         updates[key] = { ...existing[key], ...palettes, enabled: existing[key]?.enabled !== false, patternUI, presetRevision: preset.revision };
       }
+      // A supplied production reference bypasses every generated-color migration.
+      if (preset.productionPalette) {
+        if (!existing[key]?.productionPaletteRevision) {
+          updates[key] = { ...existing[key], light: { ...preset.light }, dark: { ...preset.dark },
+            enabled: existing[key]?.enabled !== false, patternUI: {}, productionPaletteRevision: 1,
+            productionPaletteBackup: existing[key] ? { light: existing[key].light, dark: existing[key].dark, patternUI: existing[key].patternUI || {} } : null };
+        }
+        if (!library.profiles.some(item => item.id === preset.id)) {
+          library.profiles.push({ id: preset.id, name: preset.name, base: preset.base });
+          changed = true;
+        }
+        continue;
+      }
+      if (['preset-games', 'showcase-games'].includes(preset.id) && !existing[key]?.gamesSelectionRevision) {
+        const updated = updates[key] || { ...existing[key] };
+        const names = ['background-selected', 'background-selected-hover', 'background-highlight', 'filter-field-background-selected',
+          'popover-item-background-selected', 'popover-item-background-selected-hover', 'button-subtle', 'button-subtle-hover', 'button-subtle-pressed',
+          'button-transparent-hover', 'button-transparent-pressed', 'accent-subtle', 'accent-subtlest', 'accent-tint'].map(name => '--theme-color-' + name);
+        updated.gamesSelectionBackup = Object.fromEntries(names.filter(name => Object.hasOwn(existing[key]?.dark || {}, name)).map(name => [name, existing[key].dark[name]]));
+        updated.dark = { ...updated.dark, ...Object.fromEntries(names.map(name => [name, preset.dark[name]])) };
+        updated.gamesSelectionRevision = 1;
+        updates[key] = updated;
+      }
       // Add newly supported tokens without replacing the user's saved values.
+      if (preset.id === 'showcase-vc-legends' && !existing[key]?.legendsSoftHoverRevision) {
+        const updated = updates[key] || { ...existing[key] };
+        updated.legendsSoftHoverBackup = {};
+        const name = '--theme-color-field-border-hover';
+        for (const mode of ['light', 'dark']) {
+          if (Object.hasOwn(existing[key]?.[mode] || {}, name)) updated.legendsSoftHoverBackup[mode] = existing[key][mode][name];
+          updated[mode] = { ...updated[mode], [name]: preset[mode][name] };
+        }
+        updated.legendsSoftHoverRevision = 1;
+        updates[key] = updated;
+      }
+      if (preset.id.startsWith('showcase-') && !['showcase-gta', 'showcase-games', 'showcase-dtf', 'showcase-classic', 'showcase-contrast', 'showcase-vc-classic', 'showcase-vc-contrast'].includes(preset.id) && !existing[key]?.fieldHoverPaletteRevision) {
+        const updated = updates[key] || { ...existing[key] };
+        const names = ['--theme-color-accent-subtle', '--theme-color-accent-subtlest', '--theme-color-accent-tint', '--theme-color-field-border-hover', '--theme-shadow-field'];
+        updated.fieldHoverPaletteBackup = {};
+        for (const mode of ['light', 'dark']) {
+          updated.fieldHoverPaletteBackup[mode] = Object.fromEntries(names.filter(name => Object.hasOwn(existing[key]?.[mode] || {}, name)).map(name => [name, existing[key][mode][name]]));
+          updated[mode] = { ...updated[mode], ...Object.fromEntries(names.filter(name => Object.hasOwn(preset[mode], name)).map(name => [name, preset[mode][name]])) };
+        }
+        updated.fieldHoverPaletteRevision = 1;
+        updates[key] = updated;
+      }
       if (['preset-games', 'showcase-games'].includes(preset.id) && !existing[key]?.gamesSoftButtonsRevision) {
         const updated = updates[key] || { ...existing[key] };
         const names = ['button-minimal', 'button-minimal-hover', 'button-minimal-pressed', 'button-secondary', 'round-button-background']

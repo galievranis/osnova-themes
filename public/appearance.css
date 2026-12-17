@@ -254,11 +254,11 @@
   display: none;
 }
 
-[data-appearance] .radio:not(.radio--invalid):not(.radio--disabled) .radio__control {
+[data-appearance]:not([data-production-palette]) .radio:not(.radio--invalid):not(.radio--disabled) .radio__control {
   border-color: transparent;
 }
 
-[data-appearance] .radio:not(.radio--checked):not(.radio--invalid):not(.radio--disabled) .radio__control {
+[data-appearance]:not([data-production-palette]) .radio:not(.radio--checked):not(.radio--invalid):not(.radio--disabled) .radio__control {
   background-color: var(--appearance-radio-fill, var(--theme-color-check-background));
 }
 

@@ -342,39 +342,22 @@
     "name": "GTA",
     "source": "appearance-classic",
     "light": {
-      "--theme-color-background": "#F8E6FF",
-      "--theme-color-brand-header": "#FF8ACB",
-      "--theme-color-header-mesh-left": "#FFADAE",
-      "--theme-color-header-mesh-middle": "#FFD0E6",
-      "--theme-color-header-mesh-right": "#DCA0ED",
-      "--theme-gradient-brand-header": "radial-gradient(ellipse 42% 170% at 12% 105%, var(--theme-color-header-mesh-left), transparent), radial-gradient(ellipse 58% 145% at 45% -38%, var(--theme-color-header-mesh-middle), transparent), radial-gradient(ellipse 54% 210% at 93% 10%, var(--theme-color-header-mesh-right), transparent)",
-      "--theme-color-accent": "#A20B79",
-      "--theme-color-backdrop-pattern": "#A732BC",
-      "--theme-color-pattern-glow": "#B1411A",
-      "--theme-color-pattern-gradient-end": "#6844D6",
-      "--theme-gradient-backdrop-pattern": "linear-gradient(90deg, var(--theme-color-pattern-glow), var(--theme-color-backdrop-pattern), var(--theme-color-pattern-gradient-end))",
-      "--theme-color-text-primary": "#30153C",
-      "--theme-opacity-backdrop-pattern": "12%",
+      "--theme-color-pattern-glow": "#D64F20",
+      "--theme-color-backdrop-pattern": "#9E1DB4",
+      "--theme-color-pattern-gradient-end": "#6945D8",
+      "--theme-gradient-backdrop-pattern": "var(--theme-gradient-pattern)",
       "--theme-size-backdrop-pattern": "550px",
-      "--theme-image-backdrop-pattern": "url('./pattern-gta.svg')"
+      "--theme-opacity-backdrop-pattern": "10%"
     },
     "dark": {
-      "--theme-color-background": "#180D2B",
-      "--theme-color-brand-header": "#3F1B60",
-      "--theme-color-header-mesh-left": "#551E55",
-      "--theme-color-header-mesh-middle": "#652D78",
-      "--theme-color-header-mesh-right": "#36306E",
-      "--theme-gradient-brand-header": "radial-gradient(ellipse 42% 170% at 12% 105%, var(--theme-color-header-mesh-left), transparent), radial-gradient(ellipse 58% 145% at 45% -38%, var(--theme-color-header-mesh-middle), transparent), radial-gradient(ellipse 54% 210% at 93% 10%, var(--theme-color-header-mesh-right), transparent)",
-      "--theme-color-accent": "#5CF4EA",
-      "--theme-color-backdrop-pattern": "#EA5DBC",
-      "--theme-color-pattern-glow": "#9A77FF",
-      "--theme-color-pattern-gradient-end": "#45A7AA",
-      "--theme-gradient-backdrop-pattern": "linear-gradient(90deg, var(--theme-color-pattern-glow), var(--theme-color-backdrop-pattern), var(--theme-color-pattern-gradient-end))",
-      "--theme-color-text-primary": "#FCEEFF",
-      "--theme-opacity-backdrop-pattern": "15%",
+      "--theme-color-pattern-glow": "#9976FF",
+      "--theme-color-backdrop-pattern": "#FF65CB",
+      "--theme-color-pattern-gradient-end": "#5CF4EA",
+      "--theme-gradient-backdrop-pattern": "var(--theme-gradient-pattern)",
       "--theme-size-backdrop-pattern": "550px",
-      "--theme-image-backdrop-pattern": "url('./pattern-gta.svg')"
-    }
+      "--theme-opacity-backdrop-pattern": "15%"
+    },
+    "productionPalette": "gta-production.json"
   },
   {
     "id": "games",
@@ -403,8 +386,26 @@
       "--theme-color-button-minimal-hover": "#49435D",
       "--theme-color-button-minimal-pressed": "#5E5678",
       "--theme-color-button-secondary": "#524676",
-      "--theme-color-round-button-background": "#3B354D"
-    }
+      "--theme-color-round-button-background": "#3B354D",
+      "--theme-color-background-selected": "var(--theme-color-button-minimal)",
+      "--theme-color-background-selected-hover": "var(--theme-color-button-subtle-hover)",
+      "--theme-color-background-highlight": "var(--theme-color-button-minimal)",
+      "--theme-color-filter-field-background-selected": "var(--theme-color-button-minimal)",
+      "--theme-color-popover-item-background-selected": "var(--theme-color-button-minimal)",
+      "--theme-color-popover-item-background-selected-hover": "var(--theme-color-button-subtle-hover)",
+      "--theme-color-button-subtle": "#353042",
+      "--theme-color-button-subtle-hover": "#443C56",
+      "--theme-color-button-subtle-pressed": "#504664",
+      "--theme-color-button-transparent-hover": "rgba(151, 130, 185, .12)",
+      "--theme-color-button-transparent-pressed": "rgba(151, 130, 185, .18)",
+      "--theme-color-accent-subtle": "#857598",
+      "--theme-color-accent-subtlest": "#3B354D",
+      "--theme-color-accent-tint": "rgba(151, 130, 185, .12)"
+    },
+    "preserveTokens": [
+      "--theme-color-popover-item-background-selected",
+      "--theme-color-popover-item-background-selected-hover"
+    ]
   },
   {
     "id": "dtf",

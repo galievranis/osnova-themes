@@ -63,6 +63,6 @@ script=script.replace(anchor,anchor+'''
 script=script.replace("pageGradients[selectedTheme]?.[mode] || '';", "pageGradients[selectedTheme]?.[mode] || (holidayAppearance(selectedTheme) ? holidayBackground(mode) : '');")
 (out/'new-year-lab.js').write_text(script)
 html=(out/'index.html').read_text()
-html=re.sub(r'appearance.js\?v=\d+','new-year-lab.js?v=37',html)
+html=re.sub(r'appearance.js\?v=\d+','new-year-lab.js?v=40',html)
 (out/'new-year-lab.html').write_text(html)
 print(f'Built selected holiday theme in {out.name}/new-year-lab.html')

@@ -27,6 +27,7 @@ globalThis.OsnovaTokens = {
       Object.hasOwn(base, name) && value.trim() !== base[name].trim()));
   },
   validate(name, value) {
+    if (/^--theme-gradient-marketplace-banner-(blue|orange)$/.test(name) && value === '') return true;
     if (name === '--theme-image-pattern' && typeof value === 'string' && (/^url\("data:image\/(?:svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+/=]+"\)$/.test(value) || /^url\("chrome-extension:\/\/[a-p]{32}\/patterns\/(?:gta|games|dtf|showcase-[a-z0-9-]+)\.svg"\)$/.test(value))) return value.length < 12000000;
     return /^--[a-zA-Z0-9_-]+$/.test(name) && typeof value === 'string' &&
       value.trim().length > 0 && !/[;{}<>]/.test(value) &&

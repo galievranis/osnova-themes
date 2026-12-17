@@ -70,25 +70,33 @@ def published_themes(root, catalog='themes.json'):
         source_name = entry.get('source')
         base = defaults[source_name] if source_name else {}
         overrides = {mode: entry[mode] for mode in ('light', 'dark') if mode in entry}
+        production = read_json(source / entry['productionPalette']) if entry.get('productionPalette') else None
         if any(not isinstance(tokens, dict) for tokens in overrides.values()):
             raise ValueError(f'Invalid token overrides for {key}')
         modes = {mode: {**base.get(mode, {}),
                         **(theme_tints(mode) if source_name == 'appearance-classic' else {}),
                         **overrides.get(mode, {})}
                  for mode in ('light', 'dark') if mode in base or mode in overrides}
-        if key not in ('classic', 'contrast', 'vc-classic', 'vc-contrast'):
+        if production:
+            modes = {mode: {**production[mode], **overrides.get(mode, {}),
+                            '--theme-image-pattern': 'url("./gta-production-pattern.png")'}
+                     for mode in ('light', 'dark')}
+        if not production and key not in ('classic', 'contrast', 'vc-classic', 'vc-contrast'):
             hover = '--theme-color-popover-item-background-selected-hover'
             for mode, tokens in modes.items():
                 if hover not in overrides.get(mode, {}) and '--theme-color-popover-item-background-selected' in tokens:
                     towards = 'white' if mode == 'dark' else 'black'
                     tokens[hover] = f'color-mix(in srgb, var(--theme-color-popover-item-background-selected) 96%, {towards})'
-        if key not in ('classic', 'contrast', 'vc-classic', 'vc-contrast'):
+        if not production and key not in ('classic', 'contrast', 'vc-classic', 'vc-contrast'):
             modes = {mode: neutral_palette(brand_palette(tokens, grays), grays, mode)
                      for mode, tokens in modes.items()}
             for tokens in modes.values():
                 tokens['--theme-color-on-negative'] = '#FFFFFF'
-        if 'dark' in modes:
+        if 'dark' in modes and not production:
             modes['dark']['--theme-shadow-floating'] = FLOATING_DARK_SHADOW
+        for mode, tokens in modes.items():
+            tokens.update({name: overrides[mode][name] for name in entry.get('preserveTokens', [])
+                           if name in overrides.get(mode, {})})
         if not modes or any(not tokens for tokens in modes.values()):
             raise ValueError(f'Provide tokens for at least one mode of {key}')
         values = []
@@ -105,6 +113,7 @@ def published_themes(root, catalog='themes.json'):
         if catalog == 'appearance-themes.json' and key == 'classic':
             defaults['appearance-classic'] = modes
         themes.append({'id': key, 'name': name, 'group': entry.get('group', 'Другие темы'), 'modes': modes,
+                       **({'productionPalette': entry['productionPalette']} if production else {}),
                        'grays': {gray: value for gray, value in grays.items() if gray in refs}})
     if not themes:
         raise ValueError('Select at least one theme to publish')

@@ -38,6 +38,8 @@ class NeutralPaletteTest(unittest.TestCase):
         for catalog in ['themes.json', 'appearance-themes.json']:
             for theme in published_themes(root, catalog):
                 for mode, tokens in theme['modes'].items():
+                    if theme.get('productionPalette'):
+                        continue
                     once = neutral_palette(tokens, theme['grays'], mode)
                     self.assertEqual(set(once), set(tokens))
                     self.assertTrue(all(once[k] == tokens[k] for k in tokens if k not in NEUTRAL_TOKENS))
