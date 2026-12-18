@@ -143,6 +143,12 @@
   themes.set('vc-new-year', themes.get('new-year'));
   const brandTabs = [...document.querySelectorAll('[data-appearance-brand]')];
   const themeBrand = id => id.startsWith('vc-') ? 'vc' : 'dtf';
+  // Use the site controls, as the extension does, only for the reviewed presets.
+  const nativeChoiceThemes = new Set([
+    'new-year', 'tarantino', 'movies', 'kojima', 'music', 'vc-new-year',
+    'vc-transport', 'vc-market', 'vc-money', 'vc-science', 'vc-memes',
+    'vc-legends', 'vc-future',
+  ]);
   const systemMode = matchMedia('(prefers-color-scheme: dark)');
   const storageKey = 'osnova-appearance-preview';
   let preferences;
@@ -604,7 +610,9 @@
       && luminance(headerColor) <= 1.05 / 3 - 0.05;
     root.toggleAttribute('data-white-write-button', whiteWriteButton);
     root.toggleAttribute('data-production-palette', selectedTheme === 'gta');
-    root.toggleAttribute('data-muted-choice-controls', ['new-year', 'vc-new-year', 'movies', 'kojima', 'music', 'paper', 'tarantino', 'vc-future', 'vc-transport', 'vc-market', 'vc-money', 'vc-science', 'vc-memes'].includes(selectedTheme));
+    const nativeChoices = nativeChoiceThemes.has(selectedTheme);
+    root.toggleAttribute('data-native-choice-controls', nativeChoices);
+    root.toggleAttribute('data-muted-choice-controls', !nativeChoices && ['new-year', 'vc-new-year', 'movies', 'kojima', 'music', 'paper', 'tarantino', 'vc-future', 'vc-transport', 'vc-market', 'vc-money', 'vc-science', 'vc-memes'].includes(selectedTheme));
     const brand = themeBrand(selectedTheme);
     const isVc = brand === 'vc';
     for (const tab of brandTabs) {
@@ -621,7 +629,7 @@
       }
     }
     const surface = resolveHex(palette, '--theme-color-background-content');
-    if (selectedTheme !== 'gta' && /^#[0-9a-f]{6}$/i.test(surface)) {
+    if (!nativeChoices && selectedTheme !== 'gta' && /^#[0-9a-f]{6}$/i.test(surface)) {
       const themedRadio = resolveHex(palette, '--theme-color-radio-outline');
       const softControl = resolveHex(palette, '--theme-color-check-background');
       const isTinted = value => /^#[0-9a-f]{6}$/i.test(value)
